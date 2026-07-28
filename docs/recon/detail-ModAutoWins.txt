@@ -1,0 +1,69 @@
+﻿=== ModAutoWins : System.Object ===
+  implements: Mod
+  field   private System.String <name>k__BackingField
+  field   private System.String <version>k__BackingField
+  field   private System.String <author>k__BackingField
+  field   private System.String <web>k__BackingField
+  field   private System.Int32 <option>k__BackingField
+  field   private System.Collections.Generic.List`1<System.String> <options>k__BackingField
+  field   private System.Boolean <enabled>k__BackingField
+  field   private System.Single[] <optionsValues>k__BackingField
+  field   private System.String <optionsTitle>k__BackingField
+  field   private System.Boolean <enableSplits>k__BackingField
+  field   private System.Int32 lastOption
+  field   public BrowserControl browser
+  field   public UnityEngine.GameObject browserMenu
+  field   public UnityEngine.GameObject nameMenu
+  field   public UnityEngine.GameObject gatePanel
+  field   public UnityEngine.GameObject nameField
+  field   public UnityEngine.UI.Toggle disclaimer
+  field   public UnityEngine.UI.Button yes
+  field   public TMPro.TextMeshProUGUI timeText
+  field   public UnityEngine.UI.Image fader
+  field   public TMPro.TextMeshProUGUI winsText
+  field   private Steamworks.CGameID m_GameID
+  field   private System.Int32 steamWins
+  field   private System.Single steamBestTime
+  field   private System.Boolean m_bRequestedStats
+  field   private System.Boolean m_bStatsValid
+  field   protected/internal Steamworks.Callback`1<Steamworks.UserStatsReceived_t> m_UserStatsReceived
+  field   protected/internal Steamworks.Callback`1<Steamworks.UserStatsStored_t> m_UserStatsStored
+  field   private System.Single <debugNotifyTime>k__BackingField
+  field   private System.String <debugNotifyMessage>k__BackingField
+  prop    System.String name { get; }
+  prop    System.String version { get; }
+  prop    System.String author { get; }
+  prop    System.String web { get; }
+  prop    System.Int32 option { get; set; }
+  prop    System.Collections.Generic.List`1<System.String> options { get; }
+  prop    System.Boolean enabled { get; set; }
+  prop    System.Single[] optionsValues { get; }
+  prop    System.String optionsTitle { get; set; }
+  prop    System.Boolean enableSplits { get; set; }
+  prop    System.Single debugNotifyTime { get; set; }
+  prop    System.String debugNotifyMessage { get; set; }
+  method  public System.Boolean Load()
+  method  public System.Void .ctor()
+  method  public System.Boolean UnLoad()
+  method  public System.String get_name()
+  method  public System.String get_version()
+  method  public System.String get_author()
+  method  public System.String get_web()
+  method  public System.String Update(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.Int32 get_option()
+  method  public System.Void set_option(System.Int32 value)
+  method  public System.Collections.Generic.List`1<System.String> get_options()
+  method  public System.Boolean get_enabled()
+  method  public System.Void set_enabled(System.Boolean value)
+  method  public System.Single[] get_optionsValues()
+  method  public System.String get_optionsTitle()
+  method  public System.Void set_optionsTitle(System.String value)
+  method  public System.Boolean get_enableSplits()
+  method  public System.Void set_enableSplits(System.Boolean value)
+  method  public System.String FixedUpdate(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String onGUI(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.Single get_debugNotifyTime()
+  method  public System.Void set_debugNotifyTime(System.Single value)
+  method  public System.String get_debugNotifyMessage()
+  method  public System.Void set_debugNotifyMessage(System.String value)
+

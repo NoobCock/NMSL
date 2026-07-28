@@ -1,0 +1,132 @@
+# =============================================================================
+# NMSL Battlefield — Git ignore
+# Keeps source, docs, scripts, and test fixtures; drops build/personal/local data.
+# =============================================================================
+
+# ----- OS -----
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+ehthumbs.db
+
+# ----- IDE / editors -----
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.DotSettings.user
+*.swp
+*~
+
+# ----- AI / local agent tooling (machine-specific) -----
+.claude/
+.grok/
+.cursor/
+.codex/
+.agents/
+*.local.md
+
+# ----- .NET / build -----
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.ipdb
+*.idb
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+*.publishproj
+project.lock.json
+project.fragment.lock.json
+artifacts/
+TestResults/
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+# Keep solution / project files (not matched by the above globs for source)
+
+# ----- Staged publish / packages (rebuilt by scripts) -----
+Binaries/
+dist/
+**/publish/
+*.zip
+!docs/**/*.zip
+
+# ----- Server local runtime data (never commit live DBs / secrets) -----
+**/data/
+**/server.ini
+**/logs/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# ----- Game / client local state -----
+**/session.ini
+**/platform.launch
+**/local_avatar.png
+**/NMSLBattlefield/
+**/replays/
+**/*.nmslrpl
+# Checked-in anticheat fixtures
+!tests/**/Fixtures/**
+!tests/**/Fixtures/**/*.nmslrpl
+
+# ----- Personal debug / screenshots -----
+bugfix/
+scratch/
+tmp/
+temp/
+*.log
+*.tmp
+
+# ----- Proprietary / third-party game binaries (source notes stay) -----
+ref/**/*.dll
+ref/**/*.exe
+ref/**/*.so
+ref/**/*.dylib
+# Keep decompiled .cs, message.txt, configs under ref/
+
+# ----- Secrets / keys -----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+appsettings.*.local.json
+**/appsettings.Development.json
+
+# ----- Rider / VS Code accidental local -----
+*.sln.iml
+.fleet/
+)

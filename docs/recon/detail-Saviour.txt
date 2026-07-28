@@ -1,0 +1,42 @@
+﻿=== Saviour : UnityEngine.MonoBehaviour ===
+  field   public Narrator narrator
+  field   public UnityEngine.Rigidbody2D hammer
+  field   public UnityEngine.SliderJoint2D slider
+  field   public UnityEngine.HingeJoint2D hinge
+  field   public UnityEngine.Rigidbody2D cursor
+  field   public UnityEngine.HingeJoint2D hubJoint
+  field   public UnityEngine.Transform playerTransform
+  field   private UnityEngine.JointMotor2D stillHingeMotor
+  field   private UnityEngine.JointMotor2D stillSliderMotor
+  field   private UnityEngine.JointMotor2D stillHubMotor
+  field   private SaveState[] debugSaves
+  field   private System.Int32 currentSave
+  field   public PlayerControl pc
+  field   public CameraControl cc
+  field   private System.IO.MemoryStream stream
+  field   private System.IO.StreamWriter streamWriter
+  field   private System.IO.TextReader textReader
+  field   private System.Xml.Serialization.XmlSerializer serializer
+  field   private System.Int32 frame
+  field   private System.Int32 saveNum
+  field   private System.Boolean willPlayAnimation
+  field   private System.Int32 savesSinceWrite
+  field   private System.Int32 savesPerWrite
+  field   public System.Boolean canReset
+  field   private System.String saveString
+  field   private System.Byte[] tempByteArray
+  field   public UnityEngine.Transform spine1
+  field   public UnityEngine.Transform spine2
+  field   public System.Single targetMaxDelta
+  method  private System.Void Start()
+  method  public System.Void ResetPlayerButNotDialogue()
+  method  public System.Void OnDestroy()
+  method  public System.Void SaveGameNow(System.Boolean writeToDisk)
+  method  private System.Void Update()
+  method  public SaveState Save()
+  method  public System.Boolean LoadNewestSave()
+  method  public System.Void Load(SaveState loadedSave)
+  method  public System.Void .ctor()
+  method  public System.Void LoadTeleport(SaveState loadedSave)
+  method  public System.Void ResetPlayer(UnityEngine.Vector3 PlayerPos, System.Boolean Anim)
+

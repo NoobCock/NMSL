@@ -1,0 +1,138 @@
+﻿=== MapTools/TeleportSaveState : System.Object ===
+  field   private System.Single _hingePos
+  field   private System.Single _sliderPos
+  field   private System.Single[] _rbAngles
+  field   private System.Single[] _playerPos
+  field   private System.Single[] _playerRot
+  field   private System.Single[][] _rbPositions
+  field   private System.Single[] _camPos
+  field   private System.Single _hingeVel
+  field   private System.Single _sliderVel
+  field   private System.Single[][] _rbLinearVelocities
+  field   private System.Single[] _rbAngularVelocities
+  prop    System.Single hingePos { get; set; }
+  prop    System.Single sliderPos { get; set; }
+  prop    System.Single[] rbAngles { get; set; }
+  prop    System.Single[] playerPos { get; set; }
+  prop    System.Single[] playerRot { get; set; }
+  prop    System.Single[][] rbPositions { get; set; }
+  prop    System.Single[] camPos { get; set; }
+  prop    System.Single hingeVel { get; set; }
+  prop    System.Single sliderVel { get; set; }
+  prop    System.Single[][] rbLinearVelocities { get; set; }
+  prop    System.Single[] rbAngularVelocities { get; set; }
+  method  public System.Single get_hingePos()
+  method  public System.Void set_hingePos(System.Single value)
+  method  public System.Single get_sliderPos()
+  method  public System.Void set_sliderPos(System.Single value)
+  method  public System.Single[] get_rbAngles()
+  method  public System.Void set_rbAngles(System.Single[] value)
+  method  public System.Single[] get_playerPos()
+  method  public System.Void set_playerPos(System.Single[] value)
+  method  public System.Single[] get_playerRot()
+  method  public System.Void set_playerRot(System.Single[] value)
+  method  public System.Single[][] get_rbPositions()
+  method  public System.Void set_rbPositions(System.Single[][] value)
+  method  public System.Single[] get_camPos()
+  method  public System.Void set_camPos(System.Single[] value)
+  method  public System.Void .ctor()
+  method  public System.Single get_hingeVel()
+  method  public System.Void set_hingeVel(System.Single value)
+  method  public System.Single get_sliderVel()
+  method  public System.Void set_sliderVel(System.Single value)
+  method  public System.Single[][] get_rbLinearVelocities()
+  method  public System.Void set_rbLinearVelocities(System.Single[][] value)
+  method  public System.Single[] get_rbAngularVelocities()
+  method  public System.Void set_rbAngularVelocities(System.Single[] value)
+
+=== SaveState : System.Object ===
+  field   private System.Single <hingePos>k__BackingField
+  field   private System.Single <hingeVel>k__BackingField
+  field   private System.Single <sliderPos>k__BackingField
+  field   private System.Single <sliderVel>k__BackingField
+  field   private UnityEngine.Vector3 <camPos>k__BackingField
+  field   private UnityEngine.Vector3 <playerPos>k__BackingField
+  field   private UnityEngine.Quaternion <playerRot>k__BackingField
+  field   private UnityEngine.Vector2[] <rbLinearVelocities>k__BackingField
+  field   private System.Single[] <rbAngularVelocities>k__BackingField
+  field   private UnityEngine.Vector2[] <rbPositions>k__BackingField
+  field   private System.Single[] <rbAngles>k__BackingField
+  field   private System.Int32 <saveNum>k__BackingField
+  field   private System.Int32 <currentCondolence>k__BackingField
+  field   private System.Int32 <currentObservation>k__BackingField
+  field   private System.String <keyDialogDone>k__BackingField
+  field   private System.String <condolenceDialogDone>k__BackingField
+  field   private System.String <observationDialogDone>k__BackingField
+  field   private System.Single <timePlayed>k__BackingField
+  field   private System.String <version>k__BackingField
+  field   private System.Boolean <speedrun>k__BackingField
+  field   private System.Boolean <sidewaysEnabled>k__BackingField
+  field   private System.Single <sidewaysAngle>k__BackingField
+  prop    System.Single hingePos { get; set; }
+  prop    System.Single hingeVel { get; set; }
+  prop    System.Single sliderPos { get; set; }
+  prop    System.Single sliderVel { get; set; }
+  prop    UnityEngine.Vector3 camPos { get; set; }
+  prop    UnityEngine.Vector3 playerPos { get; set; }
+  prop    UnityEngine.Quaternion playerRot { get; set; }
+  prop    UnityEngine.Vector2[] rbLinearVelocities { get; set; }
+  prop    System.Single[] rbAngularVelocities { get; set; }
+  prop    UnityEngine.Vector2[] rbPositions { get; set; }
+  prop    System.Single[] rbAngles { get; set; }
+  prop    System.Int32 saveNum { get; set; }
+  prop    System.Int32 currentCondolence { get; set; }
+  prop    System.Int32 currentObservation { get; set; }
+  prop    System.String keyDialogDone { get; set; }
+  prop    System.String condolenceDialogDone { get; set; }
+  prop    System.String observationDialogDone { get; set; }
+  prop    System.Single timePlayed { get; set; }
+  prop    System.String version { get; set; }
+  prop    System.Boolean speedrun { get; set; }
+  prop    System.Boolean sidewaysEnabled { get; set; }
+  prop    System.Single sidewaysAngle { get; set; }
+  method  public System.Single get_hingePos()
+  method  public System.Void set_hingePos(System.Single value)
+  method  public System.Single get_hingeVel()
+  method  public System.Void set_hingeVel(System.Single value)
+  method  public System.Single get_sliderPos()
+  method  public System.Void set_sliderPos(System.Single value)
+  method  public System.Single get_sliderVel()
+  method  public System.Void set_sliderVel(System.Single value)
+  method  public UnityEngine.Vector3 get_camPos()
+  method  public System.Void set_camPos(UnityEngine.Vector3 value)
+  method  public UnityEngine.Vector3 get_playerPos()
+  method  public System.Void set_playerPos(UnityEngine.Vector3 value)
+  method  public UnityEngine.Quaternion get_playerRot()
+  method  public System.Void set_playerRot(UnityEngine.Quaternion value)
+  method  public UnityEngine.Vector2[] get_rbLinearVelocities()
+  method  public System.Void set_rbLinearVelocities(UnityEngine.Vector2[] value)
+  method  public System.Single[] get_rbAngularVelocities()
+  method  public System.Void set_rbAngularVelocities(System.Single[] value)
+  method  public UnityEngine.Vector2[] get_rbPositions()
+  method  public System.Void set_rbPositions(UnityEngine.Vector2[] value)
+  method  public System.Single[] get_rbAngles()
+  method  public System.Void set_rbAngles(System.Single[] value)
+  method  public System.Int32 get_saveNum()
+  method  public System.Void set_saveNum(System.Int32 value)
+  method  public System.Int32 get_currentCondolence()
+  method  public System.Void set_currentCondolence(System.Int32 value)
+  method  public System.Int32 get_currentObservation()
+  method  public System.Void set_currentObservation(System.Int32 value)
+  method  public System.String get_keyDialogDone()
+  method  public System.Void set_keyDialogDone(System.String value)
+  method  public System.String get_condolenceDialogDone()
+  method  public System.Void set_condolenceDialogDone(System.String value)
+  method  public System.String get_observationDialogDone()
+  method  public System.Void set_observationDialogDone(System.String value)
+  method  public System.Single get_timePlayed()
+  method  public System.Void set_timePlayed(System.Single value)
+  method  public System.String get_version()
+  method  public System.Void set_version(System.String value)
+  method  public System.Boolean get_speedrun()
+  method  public System.Void set_speedrun(System.Boolean value)
+  method  public System.Void .ctor()
+  method  public System.Boolean get_sidewaysEnabled()
+  method  public System.Void set_sidewaysEnabled(System.Boolean value)
+  method  public System.Single get_sidewaysAngle()
+  method  public System.Void set_sidewaysAngle(System.Single value)
+

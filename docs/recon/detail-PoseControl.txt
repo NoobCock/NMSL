@@ -1,0 +1,50 @@
+﻿=== PoseControl : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.AnimationClip wakeup
+  field   public UnityEngine.Animator anim
+  field   public UnityEngine.Animator potAnim
+  field   public UnityEngine.Transform leftHand
+  field   public UnityEngine.Transform rightHand
+  field   public UnityEngine.Transform leftElbow
+  field   public UnityEngine.Transform rightElbow
+  field   public UnityEngine.Transform center
+  field   public UnityEngine.Transform handle
+  field   public UnityEngine.Transform gripCenterLeft
+  field   public UnityEngine.Transform gripCenterRight
+  field   public UnityEngine.Transform rightHandGripCenter
+  field   public UnityEngine.Transform leftHandGripCenter
+  field   public UnityEngine.SliderJoint2D slider
+  field   public UnityEngine.HingeJoint2D hinge
+  field   public UnityEngine.Vector3 off
+  field   public UnityEngine.Transform lookTarget
+  field   private UnityEngine.Transform lookOverride
+  field   private System.Single timeSinceOverride
+  field   private UnityEngine.Vector3 lookVel
+  field   private UnityEngine.Transform[] interestingItems
+  field   public UnityEngine.Transform interestingItemParent
+  field   private System.Boolean animating
+  field   public System.Single blendAmt
+  field   public System.Single handBlend
+  field   public PlayerControl pc
+  field   public FluffyUnderware.Curvy.CurvySpline spline
+  field   public UnityEngine.Transform dudeMeshHub
+  field   public UnityEngine.Transform hammerMeshHub
+  field   public UnityEngine.Transform potMeshHub
+  field   private System.Single dudePotOffset
+  field   public UnityEngine.Transform tip
+  field   private UnityEngine.Vector3 leftHandReset
+  field   private UnityEngine.Vector3 rightHandReset
+  field   private UnityEngine.Vector3 leftGripCenterReset
+  field   private UnityEngine.Vector3 rightGripCenterReset
+  field   private System.Single leftForearmLength
+  field   private System.Single rightForearmLength
+  field   public static UnityEngine.Vector3[] controlPoints
+  field   private UnityEngine.Transform hips
+  method  private System.Void Awake()
+  method  public System.Void StopAnimator()
+  method  public System.Void StartAnimator()
+  method  public System.Void PlayOpeningAnimation()
+  method  private System.Single GetNearestSplineZ(UnityEngine.Vector3 pos)
+  method  private System.Void LateUpdate()
+  method  public System.Void EnableHammer(System.Boolean enable)
+  method  public System.Void .ctor()
+

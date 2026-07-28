@@ -1,0 +1,324 @@
+﻿=== Timer : System.Object ===
+  field   private System.String <runName>k__BackingField
+  field   private Timer/Run <run>k__BackingField
+  field   private System.Boolean <enabled>k__BackingField
+  field   private System.Boolean <changed>k__BackingField
+  field   private System.Boolean <displayTimer>k__BackingField
+  field   private System.Int32 <currentSplit>k__BackingField
+  field   private System.Int32 <finishedSplits>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.Int32,System.String> <splitsCurrent>k__BackingField
+  field   private System.Boolean <finish>k__BackingField
+  field   private System.Boolean <pb>k__BackingField
+  field   private System.Boolean <stopTimer>k__BackingField
+  field   private System.Boolean <started>k__BackingField
+  field   private Map map
+  field   private System.String setting
+  field   private System.Collections.Generic.List`1<System.String> mods
+  field   private UnityEngine.Vector2 timerSize
+  field   private static UnityEngine.GUIStyle backgroundStyle
+  field   private static UnityEngine.GUIStyle timerTitleStyle
+  field   private static UnityEngine.GUIStyle rightAlignedLabel
+  field   private static UnityEngine.GUIStyle rowStyle
+  field   private static UnityEngine.GUIStyle rightAlignedRedLabel
+  field   private static UnityEngine.GUIStyle rightAlignedGreenLabel
+  field   private static UnityEngine.GUIStyle rightAlignedYellowLabel
+  field   private static UnityEngine.GUIStyle leftAlignedLabel
+  field   private System.Single timeWidth
+  field   private System.Single deltaWidth
+  field   private System.Single segmentwidth
+  field   private System.Single timerWidth
+  field   private System.Int32 screenHeight
+  field   private System.Single height
+  field   private System.Single width
+  field   private System.Collections.Generic.Dictionary`2<System.Int32,System.String> cacheSegments
+  field   private System.Collections.Generic.Dictionary`2<System.Int32,System.String> cacheSegmentsHistory
+  field   private System.Collections.Generic.Dictionary`2<System.Int32,System.String> cacheDeltaGoldSplits
+  field   private System.Collections.Generic.Dictionary`2<System.Int32,System.String> cacheDeltaRedSplits
+  field   private System.Collections.Generic.Dictionary`2<System.Int32,System.String> cacheDeltaGreenSplits
+  field   private System.Collections.Generic.Dictionary`2<System.Int32,System.String> cacheSplits
+  field   private System.Collections.Generic.Dictionary`2<System.Int32,System.String> cacheSplitsHistory
+  field   public System.String cacheSOB
+  field   private static UnityEngine.GUIStyle redTimer
+  field   private static UnityEngine.GUIStyle greenTimer
+  field   private static UnityEngine.GUIStyle whiteTimer
+  field   private System.Collections.Generic.Dictionary`2<System.Int32,System.TimeSpan> cacheTimer
+  field   public System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>> options
+  field   public System.Collections.Generic.Dictionary`2<System.Int32,System.Int32> optionsSelect
+  field   public System.Collections.Generic.Dictionary`2<System.Int32,System.String> optionsTitle
+  field   private static UnityEngine.GUIStyle redTimerLeft
+  field   private static UnityEngine.GUIStyle greenTimerLeft
+  field   private static UnityEngine.GUIStyle whiteTimerLeft
+  field   public System.Boolean debug
+  field   public System.Boolean shiftEnabled
+  field   public System.Single officialFinish
+  field   private static UnityEngine.GUIStyle rightAlignedLightRedLabel
+  field   private static UnityEngine.GUIStyle rightAlignedLightGreenLabel
+  field   private System.Collections.Generic.Dictionary`2<System.Int32,System.String> cacheDeltaLightRedSplits
+  field   private System.Collections.Generic.Dictionary`2<System.Int32,System.String> cacheDeltaLightGreenSplits
+  field   private System.Boolean <startCheck>k__BackingField
+  prop    System.String runName { get; set; }
+  prop    Timer/Run run { get; set; }
+  prop    System.Boolean enabled { get; set; }
+  prop    System.Boolean changed { get; set; }
+  prop    System.Boolean displayTimer { get; set; }
+  prop    System.Int32 currentSplit { get; set; }
+  prop    System.Int32 finishedSplits { get; set; }
+  prop    System.Collections.Generic.Dictionary`2<System.Int32,System.String> splitsCurrent { get; set; }
+  prop    System.Boolean finish { get; set; }
+  prop    System.Boolean pb { get; set; }
+  prop    System.Boolean stopTimer { get; set; }
+  prop    System.Boolean started { get; set; }
+  prop    System.Boolean startCheck { get; set; }
+  method  public System.Void .ctor()
+  method  public System.Void Load()
+  method  private System.String get_runName()
+  method  private System.Void set_runName(System.String value)
+  method  public Timer/Run get_run()
+  method  public System.Void set_run(Timer/Run value)
+  method  public System.Boolean LoadRun(Map map, System.String setting, System.Collections.Generic.List`1<System.String> mods)
+  method  private System.String getRunName(Map map, System.String setting, System.Collections.Generic.List`1<System.String> mods)
+  method  private Timer/Run createRun(Map map)
+  method  public System.Boolean Update(System.Single t, UnityEngine.Vector2 player)
+  method  public System.Boolean SaveRun()
+  method  public System.Boolean FinishRun()
+  method  private System.Boolean Split(System.Single t, System.Int32 _split)
+  method  public System.Boolean get_enabled()
+  method  public System.Void set_enabled(System.Boolean value)
+  method  public System.Boolean get_changed()
+  method  public System.Void set_changed(System.Boolean value)
+  method  private System.Boolean get_displayTimer()
+  method  private System.Void set_displayTimer(System.Boolean value)
+  method  private System.Int32 get_currentSplit()
+  method  private System.Void set_currentSplit(System.Int32 value)
+  method  private System.Int32 get_finishedSplits()
+  method  private System.Void set_finishedSplits(System.Int32 value)
+  method  private System.Collections.Generic.Dictionary`2<System.Int32,System.String> get_splitsCurrent()
+  method  private System.Void set_splitsCurrent(System.Collections.Generic.Dictionary`2<System.Int32,System.String> value)
+  method  private System.Boolean get_finish()
+  method  private System.Void set_finish(System.Boolean value)
+  method  public System.Boolean get_pb()
+  method  public System.Void set_pb(System.Boolean value)
+  method  public System.Boolean get_stopTimer()
+  method  public System.Void set_stopTimer(System.Boolean value)
+  method  private System.String convertTime(System.String s)
+  method  public System.Boolean get_started()
+  method  public System.Void set_started(System.Boolean value)
+  method  private System.String convertDiffTime(System.String s1, System.String s2)
+  method  private System.String convertDeltaTime(System.TimeSpan t, System.TimeSpan t2)
+  method  public System.Void Display(System.Single t)
+  method  private System.Boolean updateSOB()
+  method  public System.Void resetCache()
+  method  private System.Void DrawRow(System.Int32 index, System.Boolean menu)
+  method  public System.Void drawSplits()
+  method  private System.Boolean get_startCheck()
+  method  private System.Void set_startCheck(System.Boolean value)
+
+=== Timer/MetaData : System.Object ===
+  field   private Timer/MetaData/Platform <platform>k__BackingField
+  field   private System.String <Region>k__BackingField
+  field   private System.String <Variables>k__BackingField
+  field   private Timer/MetaData/Run <run>k__BackingField
+  prop    Timer/MetaData/Platform platform { get; set; }
+  prop    System.String Region { get; set; }
+  prop    System.String Variables { get; set; }
+  prop    Timer/MetaData/Run run { get; set; }
+  method  public Timer/MetaData/Platform get_platform()
+  method  public System.Void set_platform(Timer/MetaData/Platform value)
+  method  public System.String get_Region()
+  method  public System.Void set_Region(System.String value)
+  method  public System.String get_Variables()
+  method  public System.Void set_Variables(System.String value)
+  method  public System.Void .ctor()
+  method  public Timer/MetaData/Run get_run()
+  method  public System.Void set_run(Timer/MetaData/Run value)
+
+=== Timer/MetaData/Platform : System.Object ===
+  field   private System.String <emulator>k__BackingField
+  field   private System.String <Value>k__BackingField
+  prop    System.String emulator { get; set; }
+  prop    System.String Value { get; set; }
+  method  public System.String get_emulator()
+  method  public System.Void set_emulator(System.String value)
+  method  public System.Void .ctor()
+  method  public System.String get_Value()
+  method  public System.Void set_Value(System.String value)
+
+=== Timer/MetaData/Run : System.Object ===
+  field   private System.String <id>k__BackingField
+  field   private System.String <Value>k__BackingField
+  prop    System.String id { get; set; }
+  prop    System.String Value { get; set; }
+  method  public System.String get_id()
+  method  public System.Void set_id(System.String value)
+  method  public System.Void .ctor()
+  method  public System.String get_Value()
+  method  public System.Void set_Value(System.String value)
+
+=== Timer/Run : System.Object ===
+  field   private System.String <version>k__BackingField
+  field   private System.String <GameIcon>k__BackingField
+  field   private System.String <GameName>k__BackingField
+  field   private System.String <CategoryName>k__BackingField
+  field   private Timer/MetaData <metaData>k__BackingField
+  field   private System.String <Offset>k__BackingField
+  field   private System.Int32 <AttemptCount>k__BackingField
+  field   private System.Collections.Generic.List`1<Timer/Run/Segment> <segments>k__BackingField
+  field   private System.String <AutoSplitterSettings>k__BackingField
+  field   private System.Collections.Generic.List`1<Timer/Run/Attempt> <AttemptHistory>k__BackingField
+  prop    System.String version { get; set; }
+  prop    System.String GameIcon { get; set; }
+  prop    System.String GameName { get; set; }
+  prop    System.String CategoryName { get; set; }
+  prop    Timer/MetaData metaData { get; set; }
+  prop    System.String Offset { get; set; }
+  prop    System.Int32 AttemptCount { get; set; }
+  prop    System.Collections.Generic.List`1<Timer/Run/Segment> segments { get; set; }
+  prop    System.String AutoSplitterSettings { get; set; }
+  prop    System.Collections.Generic.List`1<Timer/Run/Attempt> AttemptHistory { get; set; }
+  method  public System.String get_version()
+  method  public System.Void set_version(System.String value)
+  method  public System.String get_GameIcon()
+  method  public System.Void set_GameIcon(System.String value)
+  method  public System.String get_GameName()
+  method  public System.Void set_GameName(System.String value)
+  method  public System.String get_CategoryName()
+  method  public System.Void set_CategoryName(System.String value)
+  method  public Timer/MetaData get_metaData()
+  method  public System.Void set_metaData(Timer/MetaData value)
+  method  public System.String get_Offset()
+  method  public System.Void set_Offset(System.String value)
+  method  public System.Int32 get_AttemptCount()
+  method  public System.Void set_AttemptCount(System.Int32 value)
+  method  public System.Collections.Generic.List`1<Timer/Run/Segment> get_segments()
+  method  public System.Void set_segments(System.Collections.Generic.List`1<Timer/Run/Segment> value)
+  method  public System.String get_AutoSplitterSettings()
+  method  public System.Void set_AutoSplitterSettings(System.String value)
+  method  public System.Collections.Generic.List`1<Timer/Run/Attempt> get_AttemptHistory()
+  method  public System.Void set_AttemptHistory(System.Collections.Generic.List`1<Timer/Run/Attempt> value)
+  method  public System.Void .ctor()
+
+=== Timer/Run/Attempt : System.Object ===
+  field   private System.String <id>k__BackingField
+  field   private System.String <started>k__BackingField
+  field   private System.String <isStartedSynced>k__BackingField
+  field   private System.String <ended>k__BackingField
+  field   private System.String <isEndedSynced>k__BackingField
+  field   private System.String <Value>k__BackingField
+  prop    System.String id { get; set; }
+  prop    System.String started { get; set; }
+  prop    System.String isStartedSynced { get; set; }
+  prop    System.String ended { get; set; }
+  prop    System.String isEndedSynced { get; set; }
+  prop    System.String Value { get; set; }
+  method  public System.String get_id()
+  method  public System.Void set_id(System.String value)
+  method  public System.String get_started()
+  method  public System.Void set_started(System.String value)
+  method  public System.String get_isStartedSynced()
+  method  public System.Void set_isStartedSynced(System.String value)
+  method  public System.String get_ended()
+  method  public System.Void set_ended(System.String value)
+  method  public System.String get_isEndedSynced()
+  method  public System.Void set_isEndedSynced(System.String value)
+  method  public System.String get_Value()
+  method  public System.Void set_Value(System.String value)
+  method  public System.Void .ctor()
+
+=== Timer/Run/Segment : System.Object ===
+  field   private System.String <Name>k__BackingField
+  field   private System.String <Icon>k__BackingField
+  field   private Timer/Run/Segment/SplitTimes <splits>k__BackingField
+  field   private Timer/Run/Segment/BestSegmentTime <best>k__BackingField
+  field   private System.Collections.Generic.List`1<Timer/Run/Segment/SplitTimeHistory> <SegmentHistory>k__BackingField
+  prop    System.String Name { get; set; }
+  prop    System.String Icon { get; set; }
+  prop    Timer/Run/Segment/SplitTimes splits { get; set; }
+  prop    Timer/Run/Segment/BestSegmentTime best { get; set; }
+  prop    System.Collections.Generic.List`1<Timer/Run/Segment/SplitTimeHistory> SegmentHistory { get; set; }
+  method  public System.String get_Name()
+  method  public System.Void set_Name(System.String value)
+  method  public System.String get_Icon()
+  method  public System.Void set_Icon(System.String value)
+  method  public Timer/Run/Segment/SplitTimes get_splits()
+  method  public System.Void set_splits(Timer/Run/Segment/SplitTimes value)
+  method  public Timer/Run/Segment/BestSegmentTime get_best()
+  method  public System.Void set_best(Timer/Run/Segment/BestSegmentTime value)
+  method  public System.Collections.Generic.List`1<Timer/Run/Segment/SplitTimeHistory> get_SegmentHistory()
+  method  public System.Void set_SegmentHistory(System.Collections.Generic.List`1<Timer/Run/Segment/SplitTimeHistory> value)
+  method  public System.Void .ctor()
+
+=== Timer/Run/Segment/BestSegmentTime : System.Object ===
+  field   private System.String <RealTime>k__BackingField
+  field   private System.String <GameTime>k__BackingField
+  prop    System.String RealTime { get; set; }
+  prop    System.String GameTime { get; set; }
+  method  public System.String get_RealTime()
+  method  public System.Void set_RealTime(System.String value)
+  method  public System.String get_GameTime()
+  method  public System.Void set_GameTime(System.String value)
+  method  public System.Void .ctor()
+
+=== Timer/Run/Segment/SplitTimeHistory : System.Object ===
+  field   private System.Int32 <name>k__BackingField
+  field   private System.String <RealTime>k__BackingField
+  field   private System.String <GameTime>k__BackingField
+  prop    System.Int32 name { get; set; }
+  prop    System.String RealTime { get; set; }
+  prop    System.String GameTime { get; set; }
+  method  public System.Int32 get_name()
+  method  public System.Void set_name(System.Int32 value)
+  method  public System.String get_RealTime()
+  method  public System.Void set_RealTime(System.String value)
+  method  public System.String get_GameTime()
+  method  public System.Void set_GameTime(System.String value)
+  method  public System.Void .ctor()
+
+=== Timer/Run/Segment/SplitTimes : System.Object ===
+  field   private Timer/Run/Segment/SplitTimes/SplitTime <split>k__BackingField
+  prop    Timer/Run/Segment/SplitTimes/SplitTime split { get; set; }
+  method  public Timer/Run/Segment/SplitTimes/SplitTime get_split()
+  method  public System.Void set_split(Timer/Run/Segment/SplitTimes/SplitTime value)
+  method  public System.Void .ctor()
+
+=== Timer/Run/Segment/SplitTimes/SplitTime : System.Object ===
+  field   private System.String <name>k__BackingField
+  field   private System.String <RealTime>k__BackingField
+  field   private System.String <GameTime>k__BackingField
+  prop    System.String name { get; set; }
+  prop    System.String RealTime { get; set; }
+  prop    System.String GameTime { get; set; }
+  method  public System.String get_name()
+  method  public System.Void set_name(System.String value)
+  method  public System.String get_RealTime()
+  method  public System.Void set_RealTime(System.String value)
+  method  public System.String get_GameTime()
+  method  public System.Void set_GameTime(System.String value)
+  method  public System.Void .ctor()
+
+=== ZenFulcrum.EmbeddedBrowser.ActionTimer : UnityEngine.MonoBehaviour ===
+  field   public ZenFulcrum.EmbeddedBrowser.ActionTimer/TimedAction[] thingsToDo
+  field   private System.Boolean triggered
+  method  public System.Void OnTriggerEnter(UnityEngine.Collider other)
+  method  private System.Collections.IEnumerator DoThings()
+  method  public System.Void .ctor()
+
+=== ZenFulcrum.EmbeddedBrowser.ActionTimer/<DoThings>d__4 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.Collections.IEnumerator, System.IDisposable
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public ZenFulcrum.EmbeddedBrowser.ActionTimer <>4__this
+  field   private System.Int32 <idx>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== ZenFulcrum.EmbeddedBrowser.ActionTimer/TimedAction : System.Object ===
+  field   public System.Single delay
+  field   public UnityEngine.Events.UnityEvent action
+  method  public System.Void .ctor()
+

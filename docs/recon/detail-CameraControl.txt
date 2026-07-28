@@ -1,0 +1,104 @@
+﻿=== CameraControl : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.GameObject water
+  field   public UnityEngine.GameObject player
+  field   public ProgressMeter progressMeter
+  field   private UnityEngine.Vector3 vel
+  field   private UnityEngine.Vector3 target
+  field   private System.Single waterLevel
+  field   private System.Int32 blurTimer
+  field   public System.Boolean loadFinished
+  field   public UnityEngine.Texture2D fadeTex
+  field   private System.Int32 fadeInTimer
+  field   private System.Int32 fadeOutTimer
+  field   private System.Int32 fadeTime
+  field   private System.Single alpha
+  field   private UnityEngine.Vector3 oldTarget
+  field   public FluffyUnderware.Curvy.CurvySpline spline
+  field   private UnityEngine.Camera mainCam
+  field   private UnityEngine.Vector3 lookaheadPos
+  field   private System.Single lastTF
+  field   private UnityEngine.Camera backgroundCam
+  field   private System.Boolean <DiActivated>k__BackingField
+  field   private UnityEngine.GameObject <cam2>k__BackingField
+  field   private System.Single <mcd>k__BackingField
+  field   private System.Single <c2x>k__BackingField
+  field   private System.Single <c2y>k__BackingField
+  field   private System.Boolean <third>k__BackingField
+  field   private System.Boolean <first>k__BackingField
+  field   private System.Single <tgt>k__BackingField
+  field   private System.Single <c2z>k__BackingField
+  field   private System.Single <crx>k__BackingField
+  field   private System.Single <cry>k__BackingField
+  field   private System.Single <mcr>k__BackingField
+  field   private System.Boolean <c2f>k__BackingField
+  field   private System.Single <mcp>k__BackingField
+  field   private System.Single <mcx>k__BackingField
+  field   private System.Single <mcy>k__BackingField
+  field   private System.Int32 <Count>k__BackingField
+  field   private System.Boolean <orange>k__BackingField
+  prop    System.Boolean DiActivated { get; set; }
+  prop    UnityEngine.GameObject cam2 { get; set; }
+  prop    System.Single mcd { get; set; }
+  prop    System.Single c2x { get; set; }
+  prop    System.Single c2y { get; set; }
+  prop    System.Boolean third { get; set; }
+  prop    System.Boolean first { get; set; }
+  prop    System.Single tgt { get; set; }
+  prop    System.Single c2z { get; set; }
+  prop    System.Single crx { get; set; }
+  prop    System.Single cry { get; set; }
+  prop    System.Single mcr { get; set; }
+  prop    System.Boolean c2f { get; set; }
+  prop    System.Single mcp { get; set; }
+  prop    System.Single mcx { get; set; }
+  prop    System.Single mcy { get; set; }
+  prop    System.Int32 Count { get; set; }
+  prop    System.Boolean orange { get; set; }
+  method  private System.Void Awake()
+  method  private System.Void Start()
+  method  public System.Void EnableBlur(System.Boolean enable)
+  method  public System.Void FadeIn()
+  method  public System.Void FadeOut()
+  method  private System.Void Update()
+  method  public System.Void FixedUpdate()
+  method  private UnityEngine.Vector3 SuperSmoothLerp(UnityEngine.Vector3 x0, UnityEngine.Vector3 y0, UnityEngine.Vector3 yt, System.Single t, System.Single k)
+  method  private System.Void OnGUI()
+  method  public System.Void Teleport(UnityEngine.Vector3 newPosition)
+  method  public System.Void .ctor()
+  method  private System.Boolean get_DiActivated()
+  method  private System.Void set_DiActivated(System.Boolean value)
+  method  public UnityEngine.GameObject get_cam2()
+  method  public System.Void set_cam2(UnityEngine.GameObject value)
+  method  public System.Single get_mcd()
+  method  public System.Void set_mcd(System.Single value)
+  method  public System.Single get_c2x()
+  method  public System.Void set_c2x(System.Single value)
+  method  public System.Single get_c2y()
+  method  public System.Void set_c2y(System.Single value)
+  method  public System.Boolean get_third()
+  method  public System.Void set_third(System.Boolean value)
+  method  public System.Boolean get_first()
+  method  public System.Void set_first(System.Boolean value)
+  method  public System.Single get_tgt()
+  method  public System.Void set_tgt(System.Single value)
+  method  public System.Single get_c2z()
+  method  public System.Void set_c2z(System.Single value)
+  method  public System.Single get_crx()
+  method  public System.Void set_crx(System.Single value)
+  method  public System.Single get_cry()
+  method  public System.Void set_cry(System.Single value)
+  method  public System.Single get_mcr()
+  method  public System.Void set_mcr(System.Single value)
+  method  public System.Boolean get_c2f()
+  method  public System.Void set_c2f(System.Boolean value)
+  method  public System.Single get_mcp()
+  method  public System.Void set_mcp(System.Single value)
+  method  public System.Single get_mcx()
+  method  public System.Void set_mcx(System.Single value)
+  method  public System.Single get_mcy()
+  method  public System.Void set_mcy(System.Single value)
+  method  public System.Int32 get_Count()
+  method  public System.Void set_Count(System.Int32 value)
+  method  public System.Boolean get_orange()
+  method  public System.Void set_orange(System.Boolean value)
+

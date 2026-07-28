@@ -1,0 +1,78 @@
+﻿=== Narrator : UnityEngine.MonoBehaviour ===
+  field   public TMPro.TextMeshProUGUI Subtitles
+  field   private System.Collections.Generic.List`1<System.String> currentSubtitleBuffer
+  field   private System.Collections.Generic.List`1<System.Single> currentSubtitleTimeBuffer
+  field   public System.Collections.Generic.List`1<Narrator/DialogBit> Condolences2
+  field   public System.Collections.Generic.List`1<Narrator/DialogBit> Observations2
+  field   public System.Collections.Generic.List`1<Narrator/DialogBit> KeyDialog
+  field   public FluffyUnderware.Curvy.CurvySpline levelSpline
+  field   public UnityEngine.Transform keyDialogContainer
+  field   private System.Single currentDistance
+  field   private System.Boolean showSubtitles
+  field   private System.Single subtitleTimer
+  field   private System.Single wordsPerSecond
+  field   private System.Int32[] charactersPerWord
+  field   public System.Int32 lang
+  field   private System.Collections.Generic.List`1<Narrator/DialogBit> dialogueQueue
+  field   private Narrator/DialogBit lastBit
+  field   private System.Boolean paused
+  field   public UnityEngine.AudioSource DJ
+  field   public UnityEngine.AudioSource VO
+  field   public UnityEngine.AudioSource Piano
+  field   private System.Single targetPianoVolume
+  field   private System.Single pianoVolumeTimer
+  field   private System.Byte[] newKeyDialogDone
+  field   private System.Byte[] newObservationDialogDone
+  field   private System.Byte[] newCondolenceDialogDone
+  field   private System.Int32 observationsSinceLastThing
+  field   private System.Int32 maxObservationsPerOtherThing
+  field   private System.Single averageMouse
+  field   public System.Single timePlayedThisGame
+  field   private System.Int32 maxKey
+  field   private System.Int32 currentKey
+  field   private Narrator/DialogBit mouseBit
+  field   private Narrator/DialogBit antennaBit
+  field   private Narrator/DialogBit speedBit
+  field   public UnityEngine.AudioClip mouseClip
+  field   public UnityEngine.AudioClip antennaClip
+  field   public UnityEngine.AudioClip speedClip
+  field   private System.Int32 mouseClicks
+  field   public System.Boolean speedrun
+  method  private System.Void AddNewObservation()
+  method  private System.Void RemoveObservation(System.Int32 index)
+  method  private System.Void AddNewCondolence()
+  method  private System.Void RemoveCondolence(System.Int32 index)
+  method  public System.Void Pause()
+  method  public System.Void UnPause()
+  method  public System.Void setDialogDoneLists(System.Byte[] keyDialogDone, System.Byte[] observationDialogDone, System.Byte[] condolenceDialogDone)
+  method  public System.Byte[] getKeyDialogDoneList()
+  method  public System.Byte[] getObservationDialogDoneList()
+  method  public System.Byte[] getCondolenceDialogDoneList()
+  method  public System.Void SetLanguage(System.Int32 newlang)
+  method  private System.Void Awake()
+  method  private System.Void LateUpdate()
+  method  public System.Void ToggleSubtitles(System.Boolean show)
+  method  public System.Void SayDialog(Narrator/DialogBit bit)
+  method  public System.Void SlowProgress()
+  method  public System.Void FastRetreat()
+  method  public System.Void StuckOnAntenna()
+  method  public System.Void UpdateDistance(System.Single d)
+  method  public System.Void .ctor()
+
+=== Narrator/<>c : System.Object ===
+  field   public static Narrator/<>c <>9
+  field   public static System.Comparison`1<Narrator/DialogBit> <>9__52_0
+  method  private static System.Void .cctor()
+  method  public System.Void .ctor()
+  method  protected/internal System.Int32 <LateUpdate>b__52_0(Narrator/DialogBit x, Narrator/DialogBit y)
+
+=== Narrator/DialogBit : System.Object ===
+  field   public System.String textLine
+  field   public UnityEngine.AudioClip audioLine
+  field   public System.Boolean heard
+  field   public System.Single splinePos
+  field   public System.Boolean isMusic
+  field   public System.Boolean inUse
+  field   public System.Boolean isObservation
+  method  public System.Void .ctor()
+

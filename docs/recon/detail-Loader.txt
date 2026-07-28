@@ -1,0 +1,724 @@
+﻿=== FluffyUnderware.Curvy.Generator.CGGameObjectResourceLoader : System.Object ===
+  implements: FluffyUnderware.Curvy.Generator.ICGResourceLoader
+  method  public UnityEngine.Component Create(FluffyUnderware.Curvy.Generator.CGModule module, System.String context)
+  method  public System.Void Destroy(FluffyUnderware.Curvy.Generator.CGModule module, UnityEngine.Component obj, System.String context, System.Boolean kill)
+  method  public System.Void .ctor()
+
+=== FluffyUnderware.Curvy.Generator.CGMeshResourceLoader : System.Object ===
+  implements: FluffyUnderware.Curvy.Generator.ICGResourceLoader
+  method  public UnityEngine.Component Create(FluffyUnderware.Curvy.Generator.CGModule module, System.String context)
+  method  public System.Void Destroy(FluffyUnderware.Curvy.Generator.CGModule module, UnityEngine.Component obj, System.String context, System.Boolean kill)
+  method  public System.Void .ctor()
+
+=== FluffyUnderware.Curvy.Generator.CGShapeResourceLoader : System.Object ===
+  implements: FluffyUnderware.Curvy.Generator.ICGResourceLoader
+  method  public UnityEngine.Component Create(FluffyUnderware.Curvy.Generator.CGModule module, System.String context)
+  method  public System.Void Destroy(FluffyUnderware.Curvy.Generator.CGModule module, UnityEngine.Component obj, System.String context, System.Boolean kill)
+  method  public System.Void .ctor()
+
+=== FluffyUnderware.Curvy.Generator.CGSplineResourceLoader : System.Object ===
+  implements: FluffyUnderware.Curvy.Generator.ICGResourceLoader
+  method  public UnityEngine.Component Create(FluffyUnderware.Curvy.Generator.CGModule module, System.String context)
+  method  public System.Void Destroy(FluffyUnderware.Curvy.Generator.CGModule module, UnityEngine.Component obj, System.String context, System.Boolean kill)
+  method  public System.Void .ctor()
+
+=== FluffyUnderware.Curvy.Generator.ICGResourceLoader : - ===
+  method  public UnityEngine.Component Create(FluffyUnderware.Curvy.Generator.CGModule module, System.String context)
+  method  public System.Void Destroy(FluffyUnderware.Curvy.Generator.CGModule module, UnityEngine.Component obj, System.String context, System.Boolean kill)
+
+=== FluffyUnderware.Curvy.Generator.ResourceLoaderAttribute : System.Attribute ===
+  field   public System.String ResourceName
+  method  public System.Void .ctor(System.String resName)
+
+=== GOILevelImporter.LevelLoader : UnityEngine.MonoBehaviour ===
+  field   private static GOILevelImporter.LevelLoader <Instance>k__BackingField
+  field   private static System.Boolean <Playing>k__BackingField
+  field   private static System.Boolean <Legacy>k__BackingField
+  field   private static System.Boolean <Async>k__BackingField
+  field   private static System.String <Scene>k__BackingField
+  field   private System.Int64 <HeaderSize>k__BackingField
+  field   private static UnityEngine.AssetBundle <currectBundle>k__BackingField
+  field   private static System.String <currentBundlePath>k__BackingField
+  field   private static System.String <targetPath>k__BackingField
+  field   private static System.String <targetScene>k__BackingField
+  field   private static System.Boolean <Loading>k__BackingField
+  field   public System.Single fogDensity
+  field   public UnityEngine.Color fogColor
+  field   public System.Boolean customFog
+  prop    GOILevelImporter.LevelLoader Instance { get; set; }
+  prop    System.Boolean Playing { get; set; }
+  prop    System.Boolean Legacy { get; set; }
+  prop    System.Boolean Async { get; set; }
+  prop    System.String Scene { get; set; }
+  prop    System.Int64 HeaderSize { get; set; }
+  prop    UnityEngine.AssetBundle currectBundle { get; set; }
+  prop    System.String currentBundlePath { get; set; }
+  prop    System.String targetPath { get; set; }
+  prop    System.String targetScene { get; set; }
+  prop    System.Boolean Loading { get; set; }
+  method  public static GOILevelImporter.LevelLoader get_Instance()
+  method  private static System.Void set_Instance(GOILevelImporter.LevelLoader value)
+  method  public static System.Boolean get_Playing()
+  method  private static System.Void set_Playing(System.Boolean value)
+  method  public static System.Boolean get_Legacy()
+  method  private static System.Void set_Legacy(System.Boolean value)
+  method  public static System.Boolean get_Async()
+  method  public static System.Void set_Async(System.Boolean value)
+  method  public static System.String get_Scene()
+  method  public static System.Void set_Scene(System.String value)
+  method  public System.Int64 get_HeaderSize()
+  method  private System.Void set_HeaderSize(System.Int64 value)
+  method  public static UnityEngine.AssetBundle get_currectBundle()
+  method  private static System.Void set_currectBundle(UnityEngine.AssetBundle value)
+  method  public static System.String get_currentBundlePath()
+  method  private static System.Void set_currentBundlePath(System.String value)
+  method  public static System.String get_targetPath()
+  method  private static System.Void set_targetPath(System.String value)
+  method  public System.Void .ctor()
+  method  public System.Void LoadLevelAsync(UnityEngine.AsyncOperation loadingOperation)
+  method  private System.Collections.IEnumerator LoadLevelAsync_(UnityEngine.AsyncOperation loadingOperation)
+  method  public System.Void BeginLoadLevel(System.String path)
+  method  private System.Void GetLevelPath()
+  method  public System.Void Reset()
+  method  public System.Collections.IEnumerator LoadLevel()
+  method  private System.Boolean requiredGameObject(UnityEngine.GameObject target)
+  method  private System.Void LegacyComponents()
+  method  public System.Boolean ParseResponses(GOILevelImporter.LevelLoader/Response[] responses, GOILevelImporter.LevelLoader/Response[]& SuccesfulResponses)
+  method  public GOILevelImporter.LevelLoader/Response[] FetchLevels()
+  method  public static System.String get_targetScene()
+  method  public static System.Void set_targetScene(System.String value)
+  method  public static System.Boolean get_Loading()
+  method  private static System.Void set_Loading(System.Boolean value)
+  method  public System.Void Reload(System.Boolean currentScene)
+  method  public System.Void ReloadBundle()
+  method  public System.Void Update()
+
+=== GOILevelImporter.LevelLoader/<>c : System.Object ===
+  field   public static GOILevelImporter.LevelLoader/<>c <>9
+  field   public static System.Func`2<System.String,System.String> <>9__46_0
+  field   public static System.Func`2<System.String,System.String> <>9__46_1
+  field   public static System.Func`2<System.String,System.String[]> <>9__46_2
+  field   public static System.Func`2<System.String[],System.String> <>9__46_3
+  field   public static System.Func`2<System.String[],System.String> <>9__46_4
+  method  private static System.Void .cctor()
+  method  public System.Void .ctor()
+  method  protected/internal System.String <FetchLevels>b__46_0(System.String name)
+  method  protected/internal System.String <FetchLevels>b__46_1(System.String s)
+  method  protected/internal System.String[] <FetchLevels>b__46_2(System.String l)
+  method  protected/internal System.String <FetchLevels>b__46_3(System.String[] s)
+  method  protected/internal System.String <FetchLevels>b__46_4(System.String[] s)
+
+=== GOILevelImporter.LevelLoader/<LoadLevel>d__42 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public GOILevelImporter.LevelLoader <>4__this
+  field   private UnityEngine.AsyncOperation <asyncLoad>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== GOILevelImporter.LevelLoader/<LoadLevel>d__42__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public GOILevelImporter.LevelLoader <>4__this
+  field   private UnityEngine.AsyncOperation <asyncLoad>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== GOILevelImporter.LevelLoader/<LoadLevelAsync_>d__38 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public UnityEngine.AsyncOperation loadingOperation
+  field   public GOILevelImporter.LevelLoader <>4__this
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== GOILevelImporter.LevelLoader/<LoadLevelAsync_>d__38__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public UnityEngine.AsyncOperation loadingOperation
+  field   public GOILevelImporter.LevelLoader <>4__this
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== GOILevelImporter.LevelLoader/Response : System.Object ===
+  field   public GOILevelImporter.LevelLoader/Response/ResponseType Message
+  field   public System.String LevelPath
+  field   public GOILevelImporter.LevelMetadata metadata
+  method  public System.Void .ctor(GOILevelImporter.LevelLoader/Response/ResponseType message)
+  method  public System.Void .ctor(GOILevelImporter.LevelLoader/Response/ResponseType message, System.String levelPath, GOILevelImporter.LevelMetadata metadata)
+
+=== GOILevelImporter.LevelLoader/Response/ResponseType : System.Enum ===
+  field   public System.Int32 value__
+  field   public static GOILevelImporter.LevelLoader/Response/ResponseType success
+  field   public static GOILevelImporter.LevelLoader/Response/ResponseType metadataNotFound
+  field   public static GOILevelImporter.LevelLoader/Response/ResponseType directoryNotFound
+  field   public static GOILevelImporter.LevelLoader/Response/ResponseType wrongFileType
+  field   public static GOILevelImporter.LevelLoader/Response/ResponseType thumbnailError
+  field   public static GOILevelImporter.LevelLoader/Response/ResponseType metadataError
+  field   public static GOILevelImporter.LevelLoader/Response/ResponseType createButtonError
+
+=== LevelLoaderFornow : UnityEngine.MonoBehaviour ===
+  field   public static System.String SelectedLevel
+  field   public static System.String LevelPath
+  field   private static UnityEngine.GameObject Self
+  field   private static UnityEngine.AssetBundle scene
+  field   public static System.Boolean LevelLoaded
+  field   public static System.Boolean FixedPlayer
+  field   private UnityEngine.Transform mapPivot
+  field   private UnityEngine.Transform player
+  field   public static System.Single zPlane
+  field   public static System.Collections.Generic.Dictionary`2<System.String,System.String> dictionary
+  field   public static System.String version
+  field   public static System.Int32 cam
+  field   public static System.String targetScene
+  field   public static UnityEngine.SceneManagement.Scene currentScene
+  field   public static System.Boolean shouldSkipScene
+  field   private System.Boolean FromSave
+  field   private System.Boolean IsLoading
+  field   public static UnityEngine.Color fog
+  field   public static System.Single fogDensity
+  field   public static System.Boolean useFog
+  method  private System.Void Awake()
+  method  private System.Void Update()
+  method  private System.Void sceneLoaded(UnityEngine.SceneManagement.Scene s, UnityEngine.SceneManagement.LoadSceneMode m)
+  method  private static System.Void .cctor()
+  method  public System.Collections.IEnumerator LoadLevel()
+  method  private System.Void OnGUI()
+  method  public static System.Void UpdateGUI()
+  method  public System.Collections.IEnumerator Teleport()
+  method  private System.Void ResetVars()
+  method  public System.Void .ctor()
+  method  private System.Void FixedUpdate()
+  method  public System.Collections.IEnumerator TeleportSetup()
+
+=== LevelLoaderFornow/<>c : System.Object ===
+  field   public static LevelLoaderFornow/<>c <>9
+  field   public static System.Func`2<System.String,System.String[]> <>9__4_0
+  field   public static System.Func`2<System.String[],System.String> <>9__4_1
+  field   public static System.Func`2<System.String[],System.String> <>9__4_2
+  field   public static System.Func`2<System.String,System.String[]> <>9__6_0
+  field   public static System.Func`2<System.String[],System.String> <>9__6_1
+  field   public static System.Func`2<System.String[],System.String> <>9__6_2
+  method  private static System.Void .cctor()
+  method  public System.Void .ctor()
+  method  protected/internal System.String[] <LoadLevel>b__4_0(System.String l)
+  method  protected/internal System.String <LoadLevel>b__4_1(System.String[] s)
+  method  protected/internal System.String <LoadLevel>b__4_2(System.String[] s)
+  method  protected/internal System.String[] <UpdateGUI>b__6_0(System.String l)
+  method  protected/internal System.String <UpdateGUI>b__6_1(System.String[] s)
+  method  protected/internal System.String <UpdateGUI>b__6_2(System.String[] s)
+
+=== LevelLoaderFornow/<LoadLevel>d__4 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public LevelLoaderFornow <>4__this
+  field   private UnityEngine.AsyncOperation <asyncLoad>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== LevelLoaderFornow/<LoadLevel>d__4__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public LevelLoaderFornow <>4__this
+  field   private UnityEngine.AsyncOperation <asyncLoad>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== LevelLoaderFornow/<Teleport>d__7 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== LevelLoaderFornow/<Teleport>d__7__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== LevelLoaderFornow/<TeleportSetup>d__11 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public LevelLoaderFornow <>4__this
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== LevelLoaderFornow/<TeleportSetup>d__11__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public LevelLoaderFornow <>4__this
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== LevelLoaderSetupForNow : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.GameObject LevelSelect
+  field   public TMPro.TMP_FontAsset StandardFont
+  field   public TMPro.TextMeshProUGUI style
+  field   public UnityEngine.GameObject LevelMenu
+  field   public System.String[] levelNames
+  field   private UnityEngine.GameObject[] levelButtons
+  field   public static System.Boolean Enabled
+  field   private UnityEngine.GameObject NoLevel
+  field   public System.Int32 curPage
+  method  public System.Void GenerateButton()
+  method  private System.Void Start()
+  method  private System.Void copyFrom(UnityEngine.Transform t, UnityEngine.Transform transform)
+  method  private System.Void copyFrom(UnityEngine.GameObject g, UnityEngine.GameObject gameObject)
+  method  private UnityEngine.GameObject AddMenuItem(System.String Text)
+  method  private System.Void OnLevelSelectClick()
+  method  private System.Void GenerateLevelButtons()
+  method  public UnityEngine.GameObject CreateMenuItemWithPivot(System.String name, UnityEngine.Transform parent)
+  method  private System.Void OnLevelBackClick()
+  method  private System.Collections.IEnumerator OnLevelSelectClickRoutine()
+  method  private System.Void Awake()
+  method  private System.Void UpdateLevelButtons(System.Int32 page)
+  method  private System.Void OnLevelClick(System.String name)
+  method  private System.Void OnDefaultClick()
+  method  private System.Void HighlightSelectedLevel()
+  method  public System.Void ChangePage(System.Int32 inc)
+  method  public System.Void .ctor()
+  method  private System.Void <GenerateLevelButtons>b__6_0()
+  method  private System.Void <GenerateLevelButtons>b__6_1()
+
+=== LevelLoaderSetupForNow/<>c__DisplayClass6_0 : System.Object ===
+  field   public UnityEngine.GameObject g
+  field   public LevelLoaderSetupForNow <>4__this
+  method  public System.Void .ctor()
+  method  protected/internal System.Void <GenerateLevelButtons>b__2()
+
+=== LevelLoaderSetupForNow/<OnLevelSelectClickRoutine>d__9 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public LevelLoaderSetupForNow <>4__this
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== LevelLoaderSetupForNow/<OnLevelSelectClickRoutine>d__9__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public LevelLoaderSetupForNow <>4__this
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader : UnityEngine.MonoBehaviour ===
+  field   private System.Single progress
+  field   private System.Single lerpProgress
+  field   private System.Boolean loadFinished
+  field   private UnityEngine.AsyncOperation async
+  field   public UnityEngine.UI.Image humble
+  field   public UnityEngine.UI.Button continueButton
+  field   public UnityEngine.UI.Button newgameButton
+  field   public UnityEngine.UI.Image continueBar
+  field   public UnityEngine.UI.Image newgameBar
+  field   public UnityEngine.Gradient loadingGradient
+  field   public UnityEngine.UI.Image fader
+  field   private System.Boolean canContinue
+  field   public UnityEngine.ParticleSystem scrapeParticles
+  field   public UnityEngine.Animator hammerAnim
+  field   public UnityEngine.RectTransform menu
+  field   public UnityEngine.AnimationCurve appearCurve
+  field   public UnityEngine.RectTransform titleMask
+  field   public UnityEngine.Transform rock
+  field   public UnityEngine.Transform hammer
+  field   private UnityEngine.Vector3 rockStartPos
+  field   private UnityEngine.Vector3 hammerStartPos
+  field   private UnityEngine.Vector3 titleStartPos
+  field   private System.Boolean introAnimDone
+  field   private System.Int32 menuItemClicked
+  field   public UnityEngine.GameObject fog
+  field   public UnityEngine.AudioClip attachSound
+  field   public UnityEngine.AudioClip releaseSound
+  field   public UnityEngine.GameObject settingsMenuLeft
+  field   public UnityEngine.GameObject settingsMenuRight
+  field   public UnityEngine.GameObject mouseQuery
+  field   private System.Boolean shouldShowMouseQuery
+  field   private System.Boolean hideLogo
+  field   private System.Boolean safeToClick
+  field   public UnityEngine.GameObject languageBar
+  field   public UnityEngine.ShaderVariantCollection variants
+  method  private System.Void Start()
+  method  public System.Void Resume()
+  method  private System.Void Update()
+  method  public System.Void SaveTrackpadSetting(System.Boolean trackpad)
+  method  private System.Void LoadReady()
+  method  public System.Void QuitGame()
+  method  public System.Void ShowSettings()
+  method  public System.Void HideSettings()
+  method  private System.Collections.IEnumerator ShuntEverythingRight()
+  method  public System.Void ShowCredits()
+  method  public System.Void DoCredits()
+  method  public System.Void ContinueGame()
+  method  public System.Void StartGame()
+  method  private System.Collections.IEnumerator FadeOutAnd(System.String cbName)
+  method  public System.Void DoQuit()
+  method  public System.Void DoStart()
+  method  private System.Collections.IEnumerator FadeInTitle()
+  method  private System.Collections.IEnumerator RevealMenu()
+  method  private System.Collections.IEnumerator RevealTitle()
+  method  private System.Collections.IEnumerator FadeInHumble()
+  method  private System.Collections.IEnumerator LoadNewScene()
+  method  public System.Void EndIntroAnim()
+  method  public System.Void SetLanguage(System.Int32 newLang)
+  method  public System.Void .ctor()
+  method  private System.Collections.IEnumerator ShuntEverythingLeft()
+  method  private static System.Void .cctor()
+
+=== Loader/<FadeInHumble>d__19 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<FadeInHumble>d__19__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<FadeInTitle>d__16 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<FadeInTitle>d__16__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<FadeOutAnd>d__13 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   public System.String cbName
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<FadeOutAnd>d__13__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   public System.String cbName
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<LoadNewScene>d__20 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <t>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<LoadNewScene>d__20__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <t>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<RevealMenu>d__17 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private TMPro.TextMeshProUGUI[] <items>5__2
+  field   private System.Single <t>5__3
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<RevealMenu>d__17__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private TMPro.TextMeshProUGUI[] <items>5__2
+  field   private System.Single <t>5__3
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<RevealTitle>d__18 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <t>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<RevealTitle>d__18__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <t>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<ShuntEverythingLeft>d__24 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private TMPro.TextMeshProUGUI[] <items>5__2
+  field   private System.Single <t>5__3
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<ShuntEverythingLeft>d__24__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private TMPro.TextMeshProUGUI[] <items>5__2
+  field   private System.Single <t>5__3
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<ShuntEverythingRight>d__8 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <t>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<ShuntEverythingRight>d__8__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <t>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== ModpackandLevelloaderUpdater : System.Object ===
+  field   public System.Boolean downloading
+  field   public System.Single percentageDownloaded
+  field   public System.Boolean downloadFailed
+  field   public System.Boolean downloadComplete
+  field   public System.Boolean updateComplete
+  field   public System.Boolean updateFailed
+  field   private System.Boolean FileisInuse
+  field   public System.String ChangeLogModpackandLevel
+  field   private static UnityEngine.Vector2 changelogSize
+  field   private static UnityEngine.Color backgroundColor
+  field   private static UnityEngine.GUIStyle backgroundStyle
+  field   private static UnityEngine.GUIStyle changelogTitleStyle
+  field   private UnityEngine.Vector2 scrollPosition
+  field   private static UnityEngine.GUIStyle rowStyle
+  field   public System.String DownloadURLFORModpack
+  method  public System.Void .ctor()
+  method  public System.Void DonwloadFile()
+  method  public System.Boolean createDir(System.String path)
+  method  public System.Void DownloadFileCallback(System.Object sender, System.ComponentModel.AsyncCompletedEventArgs eventHandler)
+  method  public System.Void UpdatefilesExreact(System.String text)
+  method  public System.Boolean FileInUse(System.String filePath)
+  method  public System.Void showChangelog()
+  method  private System.Void DrawRow(System.String val)
+  method  private static System.Void .cctor()
+  method  public System.Void DownloadChangeLog()
+  method  public System.Void FetChDownloadURL()
+  method  private System.Void <DonwloadFile>b__1_0(System.Object s, System.Net.DownloadProgressChangedEventArgs e)
+

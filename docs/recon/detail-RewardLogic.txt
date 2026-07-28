@@ -1,0 +1,94 @@
+﻿=== RewardLogic : UnityEngine.MonoBehaviour ===
+  field   private System.Single mostRecentTime
+  field   public BrowserControl browser
+  field   public UnityEngine.GameObject browserMenu
+  field   public UnityEngine.GameObject nameMenu
+  field   public UnityEngine.GameObject gatePanel
+  field   public UnityEngine.GameObject nameField
+  field   public UnityEngine.UI.Toggle disclaimer
+  field   public UnityEngine.UI.Button yes
+  field   public TMPro.TextMeshProUGUI timeText
+  field   public UnityEngine.UI.Image fader
+  field   public TMPro.TextMeshProUGUI winsText
+  field   private Steamworks.CGameID m_GameID
+  field   private System.Int32 steamWins
+  field   private System.Single steamBestTime
+  field   private System.Boolean m_bRequestedStats
+  field   private System.Boolean m_bStatsValid
+  field   protected/internal Steamworks.Callback`1<Steamworks.UserStatsReceived_t> m_UserStatsReceived
+  field   protected/internal Steamworks.Callback`1<Steamworks.UserStatsStored_t> m_UserStatsStored
+  field   private System.Boolean giftshopOpen
+  method  private System.Void Start()
+  method  private System.Collections.IEnumerator FadeUp()
+  method  public System.Void Yes()
+  method  public System.Void No()
+  method  public System.Void NoConnection()
+  method  public System.Void SendEmail()
+  method  private System.String EscapeURL(System.String url)
+  method  private System.Void GetSteamStats()
+  method  private System.Void OnUserStatsReceived(Steamworks.UserStatsReceived_t pCallback)
+  method  private System.Void OnUserStatsStored(Steamworks.UserStatsStored_t pCallback)
+  method  public System.Void EnableYes(System.Boolean shouldEnable)
+  method  private System.Void Update()
+  method  public System.Void GiftShop()
+  method  public System.Void .ctor()
+  method  public System.Void OnGUI()
+  method  private System.Collections.IEnumerator ReShowCountdown()
+  method  public System.Void autoWins()
+
+=== RewardLogic/<FadeUp>d__1 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public RewardLogic <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== RewardLogic/<FadeUp>d__1__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public RewardLogic <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== RewardLogic/<ReShowCountdown>d__15 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== RewardLogic/<ReShowCountdown>d__15__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+

@@ -1,0 +1,79 @@
+instructions that will probably confuse people but whatever:
+```
+There are two playback features in the tool, one is for playing back inputs you put in a file to assign motor speeds to the hammer per frame.
+
+F1 toggle pause\unpauses the game.
+
+F2 saves your played back input file inputs. It will only save it when playback is finished, so let input file playback finish before you try to save your recorded state. If you change modes (F3) it clears the saved input buffer, so be conscious about toggling it after you've played back something.
+
+F3 toggles the playback modes, it shows it in the top left corner which playback mode you are in. Input file is for the GOI.rec you now put inputs into, State is for playing back the GOIState.rec file that is saved after you have to played back inputs and decided if you want to save them.
+
+F4 toggles playback of just input file playback. Its use is to start playing back inputs from a savestate ('!' at the front of a line in the GOIState.rec file) from the GOIState.rec file. 
+
+F5 reloads the main scene and starts playback based on the playback mode you are in. If you have any inputs saved in the recording buffer after a previous playback, it will clear them and start playback based on the mode anyways.
+
+[ , while held, framesteps contionusly until you release it.
+
+], when pressed once, framesteps.
+
+There is a file included in the rar called TASConfig.rec, if you remove prop_playback from it, props will no longer be recorded or required for playback. You can change this without rebooting the game.
+
+Props are saved in hat.rec, cup.rec, and orange.rec. When you make a savestate in GOIState.rec with '!' in front of a line, you will have to remove the lines from those files until the savestate line in the GOIState.rec file. 
+
+! in front of a line in GOIState.rec is a goto breakpoint, used to restore a state to get ready for more input playback. You want to use F4
+to start input playback after using this typically. 
+
+~ in front of a line in GOIState.rec is a playback breakpoint, used so the mode will not automatically be swapped to input playback if you had otherwise used !
+
+Now, for GOI.rec - 
+
+In GOI.rec you can put framecounts, slider and joint speeds for the hammer per frame.
+
+Format is :
+framecount, commands, ..
+
+A comma after each command or framecount IS required.
+
+Commands:
+hj, sj, Runto, Walkto
+
+
+hj sets the hinge joint (swing hammer around you speed)
+sj sets the slider joint (hammer in and out speed)
+Runto is to be placed under a line in the GOI.rec file to fast forward until that input is about to be played. Then it will pause the game.
+
+Walkto is to be placed under a line in the GOI.rec file to play in normal speed until that input is about to be played, then it will pause the game.
+
+An example of some usage:
+
+1, hj, -800
+
+The above on a line in GOI.rec would, for 1 frame, move the hammer to the left at the max speed of -800 for 1 frame.
+
+10,hj,-800
+
+The above on a line in GOI.rec would, for 10 frames, move the hammer to the left at max speed of -800 for 10 frames.
+
+10,hj,800
+
+Similarly, the above would move the the hammer to the right at max speed of 800 for 10 frames.
+
+
+1,hj,800,sj,50
+
+The above would move the hammer to the right at its max speed of 800 for 1 frame, while moving the hammer "Down" (the slider joint) at max speed of 50 for 1 frame as well. They can be combined.
+
+An example of a start file from the beginning of the game (waiting the 6 seconds before you should have input):
+1
+1
+717
+1
+Runto
+... any more inputs here.
+
+As you see above, a line need not have commands for the slider or hinge joints, and if it doesn't, then a comma is not required after the framecount.
+
+Now to be brief on how to make savestates without needing to do a tas to that point:
+Go to a point in the game you'd like to tas from- pause the game, and start input playback with F4 once you have inputs in GOI.rec file. Framestep or let it play normally, whatever you want. I recommend framestep, as the game can desynch very rarely and more frequently if you do not, nothing I can do about this. 
+Once the inputs are done playing back, hit F2. GOIState.rec should have recorded lines in it now, these are what you playback in the state mode. Eventually, after a long enough playback, you will need to use the ! goto savestates in the GOIState.rec file to combat desyncs by creating new savestates you won't wait for the stars to align for all the inputs in the GOI.rec file to work exactly the same way. What this means is your previous GOI.rec inputs are invalidated once you want to tas from a new goto savestate, but you can back them up if you want to keep them.
+```

@@ -1,0 +1,542 @@
+<Window x:Class="NMSL.Server.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NMSL Battlefield — Server"
+        Height="720" Width="1100"
+        MinHeight="480" MinWidth="800"
+        Background="{StaticResource ThemeBgBrush}"
+        Foreground="{StaticResource ThemeFgBrush}"
+        FontSize="13"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+
+        <!-- ===== top bar ===== -->
+        <Border DockPanel.Dock="Top"
+                Background="{StaticResource ThemePanelBrush}"
+                BorderBrush="{StaticResource ThemeBorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="12,8">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <Ellipse Width="11" Height="11" VerticalAlignment="Center">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Setter Property="Fill" Value="{StaticResource ThemeDangerBrush}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                        <Setter Property="Fill" Value="{StaticResource ThemeOkBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
+                    <TextBlock Text="{Binding StatusText}" Margin="8,0,18,0" VerticalAlignment="Center"/>
+                    <Button Content="{Binding StartStopLabel}" Command="{Binding StartStopCommand}" MinWidth="72"/>
+                    <TextBlock Text="Port" Margin="18,0,6,0" VerticalAlignment="Center"
+                               Foreground="{StaticResource ThemeFgDimBrush}"/>
+                    <TextBox Text="{Binding PortText, UpdateSourceTrigger=PropertyChanged}"
+                             Width="64" VerticalAlignment="Center"
+                             IsEnabled="{Binding IsStopped}"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Online" Foreground="{StaticResource ThemeFgDimBrush}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding OnlineCount}" Margin="6,0,18,0" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock Text="Queue" Foreground="{StaticResource ThemeFgDimBrush}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding QueueCount}" Margin="6,0,18,0" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock Text="Matches" Foreground="{StaticResource ThemeFgDimBrush}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding MatchCount}" Margin="6,0,0,0" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ===== tabs ===== -->
+        <TabControl Margin="6">
+
+            <!-- Dashboard -->
+            <TabItem Header="Dashboard">
+                <Grid Margin="6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <DockPanel Grid.Column="0">
+                        <TextBlock DockPanel.Dock="Top" Text="LIVE LOG" Style="{StaticResource SectionHeader}"/>
+                        <DockPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+                            <ComboBox DockPanel.Dock="Left" Width="90" VerticalAlignment="Center"
+                                      SelectedIndex="{Binding BroadcastLevelIndex}">
+                                <ComboBoxItem Content="Info"/>
+                                <ComboBoxItem Content="Warning"/>
+                                <ComboBoxItem Content="Alert"/>
+                            </ComboBox>
+                            <Button DockPanel.Dock="Right" Content="Send" MinWidth="60" Margin="6,0,0,0"
+                                    Command="{Binding BroadcastCommand}"/>
+                            <TextBox Margin="6,0,0,0" VerticalAlignment="Center"
+                                     Text="{Binding BroadcastText, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="Broadcast a notice to every online platform client"/>
+                        </DockPanel>
+                        <ListBox x:Name="LogList"
+                                 ItemsSource="{Binding LogLines}"
+                                 FontFamily="Consolas" FontSize="12"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="8"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="ROOMS" Style="{StaticResource SectionHeader}"/>
+                        <TextBlock Grid.Row="1" Text="{Binding RoomsLine}" Margin="0,0,0,8" TextWrapping="Wrap"/>
+
+                        <TextBlock Grid.Row="2" Text="QUEUE" Style="{StaticResource SectionHeader}"/>
+                        <DataGrid Grid.Row="3" ItemsSource="{Binding QueueItems}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Player" Binding="{Binding Username}" Width="*"/>
+                                <DataGridTextColumn Header="Elo" Binding="{Binding Elo}" Width="60"/>
+                                <DataGridTextColumn Header="Waiting" Binding="{Binding Waiting}" Width="80"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <TextBlock Grid.Row="5" Text="ACTIVE MATCHES" Style="{StaticResource SectionHeader}"/>
+                        <DataGrid Grid.Row="6" ItemsSource="{Binding ActiveMatchItems}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Players" Binding="{Binding Players}" Width="*"/>
+                                <DataGridTextColumn Header="State" Binding="{Binding State}" Width="100"/>
+                                <DataGridTextColumn Header="Elapsed" Binding="{Binding Elapsed}" Width="80"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- Players -->
+            <TabItem Header="Players">
+                <DockPanel Margin="6" DataContext="{Binding Players}">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                        <Button Content="Refresh" Command="{Binding RefreshCommand}" MinWidth="72"/>
+                        <TextBlock Text="{Binding CountText}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                   Foreground="{StaticResource ThemeFgDimBrush}"/>
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding Items}"
+                              SelectedItem="{Binding SelectedPlayer}">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                                <EventSetter Event="PreviewMouseRightButtonDown"
+                                             Handler="PlayersRow_PreviewMouseRightButtonDown"/>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Set elo…" Command="{Binding SetEloCommand}"/>
+                                <MenuItem Header="Set best speedrun…" Command="{Binding SetBestSpeedrunCommand}"/>
+                                <MenuItem Header="Rename…" Command="{Binding RenameCommand}"/>
+                                <MenuItem Header="Reset password…" Command="{Binding ResetPasswordCommand}"/>
+                                <Separator/>
+                                <MenuItem Header="Ban…" Command="{Binding BanCommand}"/>
+                                <MenuItem Header="Unban" Command="{Binding UnbanCommand}"/>
+                                <MenuItem Header="Kick" Command="{Binding KickCommand}"/>
+                                <Separator/>
+                                <MenuItem Header="Delete account…" Command="{Binding DeleteCommand}"/>
+                            </ContextMenu>
+                        </DataGrid.ContextMenu>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="130"/>
+                            <DataGridTextColumn Header="Display name" Binding="{Binding DisplayName}" Width="150"/>
+                            <DataGridTextColumn Header="Elo" Binding="{Binding Elo}" Width="60"/>
+                            <DataGridTextColumn Header="Division" Binding="{Binding Division}" Width="150"/>
+                            <DataGridTextColumn Header="W" Binding="{Binding Wins}" Width="50"/>
+                            <DataGridTextColumn Header="L" Binding="{Binding Losses}" Width="50"/>
+                            <DataGridTextColumn Header="Duels" Binding="{Binding DuelsPlayed}" Width="60"/>
+                            <DataGridTextColumn Header="Best speedrun" Binding="{Binding BestSpeedrun}" Width="110"/>
+                            <DataGridCheckBoxColumn Header="Banned" Binding="{Binding Banned, Mode=OneWay}" Width="65"/>
+                            <DataGridTextColumn Header="Ban info" Binding="{Binding BanInfo}" Width="180"/>
+                            <DataGridCheckBoxColumn Header="Online" Binding="{Binding Online, Mode=OneWay}" Width="65"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Matches -->
+            <TabItem Header="Matches">
+                <DockPanel Margin="6" DataContext="{Binding Matches}">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                        <Button Content="Refresh" Command="{Binding RefreshCommand}" MinWidth="72"/>
+                        <Button Content="Prev" Command="{Binding PrevPageCommand}" Margin="12,0,0,0" MinWidth="60"/>
+                        <Button Content="Next" Command="{Binding NextPageCommand}" Margin="6,0,0,0" MinWidth="60"/>
+                        <TextBlock Text="{Binding PageText}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                   Foreground="{StaticResource ThemeFgDimBrush}"/>
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding Items}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ended" Binding="{Binding Ended}" Width="145"/>
+                            <DataGridTextColumn Header="Player 1" Binding="{Binding Player1}" Width="130"/>
+                            <DataGridTextColumn Header="Player 2" Binding="{Binding Player2}" Width="130"/>
+                            <DataGridTextColumn Header="Winner" Binding="{Binding Winner}" Width="130"/>
+                            <DataGridTextColumn Header="Outcome" Binding="{Binding Outcome}" Width="90"/>
+                            <DataGridTextColumn Header="Duration" Binding="{Binding Duration}" Width="85"/>
+                            <DataGridTextColumn Header="Elo Δ" Binding="{Binding EloDelta}" Width="90"/>
+                            <DataGridTextColumn Header="Times (P1 / P2)" Binding="{Binding Times}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Bot Library -->
+            <TabItem Header="Bot Library">
+                <DockPanel Margin="6" DataContext="{Binding Bots}">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                        <Button Content="Import replay file(s)…" Command="{Binding ImportCommand}" MinWidth="150"/>
+                        <Button Content="Enable" Command="{Binding EnableCommand}" Margin="12,0,0,0" MinWidth="70"/>
+                        <Button Content="Disable" Command="{Binding DisableCommand}" Margin="6,0,0,0" MinWidth="70"/>
+                        <Button Content="Edit…" Command="{Binding EditCommand}" Margin="6,0,0,0" MinWidth="70"/>
+                        <Button Content="Delete" Command="{Binding DeleteCommand}" Margin="6,0,0,0" MinWidth="70"/>
+                        <Button Content="Refresh" Command="{Binding RefreshCommand}" Margin="12,0,0,0" MinWidth="72"/>
+                        <TextBlock Text="{Binding CountText}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                   Foreground="{StaticResource ThemeFgDimBrush}"/>
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding Items}"
+                              SelectedItem="{Binding SelectedItem}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Label" Binding="{Binding Label}" Width="*"/>
+                            <DataGridTextColumn Header="Difficulty" Binding="{Binding Difficulty}" Width="90"/>
+                            <DataGridTextColumn Header="Donor" Binding="{Binding Donor}" Width="130"/>
+                            <DataGridTextColumn Header="Time" Binding="{Binding Time}" Width="100"/>
+                            <DataGridCheckBoxColumn Header="Enabled" Binding="{Binding Enabled, Mode=OneWay}" Width="70"/>
+                            <DataGridTextColumn Header="Created" Binding="{Binding Created}" Width="145"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Replays -->
+            <TabItem Header="Replays">
+                <DockPanel Margin="6" DataContext="{Binding Replays}">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBlock Text="Player" VerticalAlignment="Center"
+                                   Foreground="{StaticResource ThemeFgDimBrush}"/>
+                        <TextBox Text="{Binding PlayerFilter, UpdateSourceTrigger=PropertyChanged}"
+                                 Width="120" Margin="6,0,0,0" VerticalAlignment="Center"
+                                 ToolTip="Filter by username (substring)"/>
+                        <TextBlock Text="Mode" Margin="12,0,0,0" VerticalAlignment="Center"
+                                   Foreground="{StaticResource ThemeFgDimBrush}"/>
+                        <ComboBox SelectedIndex="{Binding ModeFilterIndex}" Width="100" Margin="6,0,0,0"
+                                  VerticalAlignment="Center">
+                            <ComboBoxItem Content="All"/>
+                            <ComboBoxItem Content="Duel"/>
+                            <ComboBoxItem Content="Speedrun"/>
+                            <ComboBoxItem Content="Practice"/>
+                            <ComboBoxItem Content="FreeRoam"/>
+                        </ComboBox>
+                        <CheckBox Content="Flagged only" IsChecked="{Binding FlaggedOnly}"
+                                  Margin="12,0,0,0" VerticalAlignment="Center"
+                                  Foreground="{StaticResource ThemeFgBrush}"/>
+                        <Button Content="Refresh" Command="{Binding RefreshCommand}" Margin="12,0,0,0" MinWidth="72"/>
+                        <Button Content="Prev" Command="{Binding PrevPageCommand}" Margin="12,0,0,0" MinWidth="60"/>
+                        <Button Content="Next" Command="{Binding NextPageCommand}" Margin="6,0,0,0" MinWidth="60"/>
+                        <TextBlock Text="{Binding PageText}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                   Foreground="{StaticResource ThemeFgDimBrush}"/>
+                    </StackPanel>
+
+                    <!-- Replay Lab: temp record import + playback pipeline tests -->
+                    <Border DockPanel.Dock="Bottom" Margin="0,8,0,0" Padding="8"
+                            Background="{StaticResource ThemePanelBrush}"
+                            BorderBrush="{StaticResource ThemeBorderBrush}"
+                            BorderThickness="1">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="REPLAY LAB (NMSLRPL2 test)"
+                                       FontWeight="SemiBold" Margin="0,0,0,6"
+                                       Foreground="{StaticResource ThemeFgBrush}"/>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                                <Button Content="Import…" Command="{Binding LabImportCommand}"
+                                        MinWidth="72"
+                                        ToolTip="Import a local-*.nmslrpl (or any RPL2) as a TEST LAB tape"/>
+                                <Button Content="Generate synthetic" Command="{Binding LabGenerateCommand}"
+                                        Margin="6,0,0,0" MinWidth="120"
+                                        ToolTip="Create a short synthetic RPL2 (TELEPORT + motors) and store it"/>
+                                <Button Content="Analyze selected" Command="{Binding LabAnalyzeSelectedCommand}"
+                                        Margin="6,0,0,0" MinWidth="110"/>
+                                <Button Content="Analyze file…" Command="{Binding LabAnalyzeFileCommand}"
+                                        Margin="6,0,0,0" MinWidth="100"/>
+                                <Button Content="Self-test" Command="{Binding LabSelfTestCommand}"
+                                        Margin="6,0,0,0" MinWidth="80"
+                                        ToolTip="Round-trip synthetic → gzip → parse → seek keyframe"/>
+                                <Button Content="Open lab folder" Command="{Binding LabOpenFolderCommand}"
+                                        Margin="12,0,0,0" MinWidth="110"/>
+                            </StackPanel>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock Text="Game replays folder" VerticalAlignment="Center"
+                                           Foreground="{StaticResource ThemeFgDimBrush}" Width="130"/>
+                                <TextBox Text="{Binding GameReplaysDir, UpdateSourceTrigger=PropertyChanged}"
+                                         Width="360" VerticalAlignment="Center"
+                                         ToolTip="Full path to game NMSLBattlefield\replays folder"/>
+                                <Button Content="Browse…" Command="{Binding LabBrowseGameDirCommand}"
+                                        Margin="6,0,0,0" MinWidth="72"/>
+                                <Button Content="Stage for View" Command="{Binding LabStageForViewCommand}"
+                                        Margin="12,0,0,0" MinWidth="110"
+                                        ToolTip="Copy selected tape into the game folder as view-test-{id}.nmslrpl"/>
+                                <Button Content="Copy view: context" Command="{Binding LabCopyViewContextCommand}"
+                                        Margin="6,0,0,0" MinWidth="130"/>
+                            </StackPanel>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                                <Button Content="Download…" Command="{Binding DownloadCommand}" MinWidth="90"/>
+                                <Button Content="Promote to bot…" Command="{Binding PromoteCommand}" Margin="6,0,0,0" MinWidth="120"/>
+                                <Button Content="Unflag…" Command="{Binding UnflagCommand}" Margin="6,0,0,0" MinWidth="80"/>
+                                <Button Content="Delete…" Command="{Binding DeleteCommand}" Margin="12,0,0,0" MinWidth="80"/>
+                            </StackPanel>
+                            <TextBox Text="{Binding LabReport, Mode=OneWay}"
+                                     IsReadOnly="True" TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto"
+                                     HorizontalScrollBarVisibility="Disabled"
+                                     MinHeight="100" MaxHeight="160"
+                                     FontFamily="Consolas" FontSize="11"
+                                     Background="{StaticResource ThemeBgBrush}"
+                                     Foreground="{StaticResource ThemeFgBrush}"
+                                     BorderThickness="0"/>
+                        </DockPanel>
+                    </Border>
+
+                    <DataGrid ItemsSource="{Binding Items}"
+                              SelectedItem="{Binding SelectedItem}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="55"/>
+                            <DataGridTextColumn Header="Player" Binding="{Binding Player}" Width="120"/>
+                            <DataGridTextColumn Header="Mode" Binding="{Binding Mode}" Width="80"/>
+                            <DataGridTextColumn Header="Time" Binding="{Binding Time}" Width="90"/>
+                            <DataGridTextColumn Header="Duration" Binding="{Binding Duration}" Width="80"/>
+                            <DataGridCheckBoxColumn Header="Flagged" Binding="{Binding Flagged, Mode=OneWay}" Width="65"/>
+                            <DataGridTextColumn Header="Flag reason" Binding="{Binding FlagReason}" Width="180"/>
+                            <DataGridTextColumn Header="Created" Binding="{Binding Created}" Width="145"/>
+                            <DataGridTextColumn Header="Context" Binding="{Binding Context}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Settings -->
+            <TabItem Header="Settings">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12" DataContext="{Binding Settings}" MaxWidth="700" HorizontalAlignment="Left">
+
+                        <TextBlock Text="DEFAULT MATCH RULES" Style="{StaticResource SectionHeader}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <TextBlock Text="Time limit (sec)" Width="140" VerticalAlignment="Center"
+                                       Foreground="{StaticResource ThemeFgDimBrush}"/>
+                            <TextBox Text="{Binding TimeLimitText, UpdateSourceTrigger=PropertyChanged}" Width="80"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <TextBlock Text="Countdown (sec)" Width="140" VerticalAlignment="Center"
+                                       Foreground="{StaticResource ThemeFgDimBrush}"/>
+                            <TextBox Text="{Binding CountdownText, UpdateSourceTrigger=PropertyChanged}" Width="80"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <TextBlock Text="Position rate" Width="140" VerticalAlignment="Center"
+                                       Foreground="{StaticResource ThemeFgDimBrush}"/>
+                            <ComboBox SelectedIndex="{Binding PosRateIndex}" Width="100">
+                                <ComboBoxItem Content="20 Hz"/>
+                                <ComboBoxItem Content="60 Hz"/>
+                                <ComboBoxItem Content="120 Hz"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <TextBlock Text="Reconnect grace (sec)" Width="140" VerticalAlignment="Center"
+                                       Foreground="{StaticResource ThemeFgDimBrush}"/>
+                            <TextBox Text="{Binding ReconnectGraceText, UpdateSourceTrigger=PropertyChanged}" Width="80"/>
+                        </StackPanel>
+                        <CheckBox Content="Anticheat strict"
+                                  IsChecked="{Binding AnticheatStrict}"
+                                  Foreground="{StaticResource ThemeFgBrush}" Margin="0,4,0,0"/>
+                        <Button Content="Apply and save" Command="{Binding ApplyDefaultsCommand}"
+                                MinWidth="120" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+
+                        <TextBlock Text="FREE-ROAM ROOMS" Style="{StaticResource SectionHeader}" Margin="0,22,0,4"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <Button Content="Add…" Command="{Binding AddRoomCommand}" MinWidth="70"/>
+                            <Button Content="Edit…" Command="{Binding EditRoomCommand}" Margin="6,0,0,0" MinWidth="70"/>
+                            <Button Content="Remove…" Command="{Binding RemoveRoomCommand}" Margin="6,0,0,0" MinWidth="80"/>
+                        </StackPanel>
+                        <DataGrid ItemsSource="{Binding Rooms}"
+                                  SelectedItem="{Binding SelectedRoom}"
+                                  MaxHeight="260">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="45"/>
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="Players" Binding="{Binding Occupancy}" Width="70"/>
+                                <DataGridTextColumn Header="Rate" Binding="{Binding Rate}" Width="70"/>
+                                <DataGridCheckBoxColumn Header="Collision" Binding="{Binding Collision, Mode=OneWay}" Width="75"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Versions">
+                <DockPanel x:Name="VersionsRoot" Margin="8" DataContext="{Binding Updates}">
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8" LastChildFill="False">
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                            <Button Content="Refresh" Command="{Binding RefreshCommand}" MinWidth="72"/>
+                            <Button Content="Bootstrap all" Command="{Binding BootstrapAllCommand}"
+                                    Margin="8,0,0,0" MinWidth="100"/>
+                            <Button Content="Open data" Command="{Binding OpenDataFolderCommand}"
+                                    Margin="8,0,0,0" MinWidth="80"/>
+                        </StackPanel>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Status}" VerticalAlignment="Center"
+                                   Foreground="{StaticResource ThemeFgDimBrush}" Margin="12,0,0,0"/>
+                    </DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="{Binding DataDirLine}"
+                               Foreground="{StaticResource ThemeFgDimBrush}" FontSize="11"
+                               Margin="0,0,0,8" TextWrapping="Wrap"/>
+
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,10,0,0">
+                        <TextBlock Text="Version" VerticalAlignment="Center"
+                                   Foreground="{StaticResource ThemeFgDimBrush}" Margin="0,0,8,0"/>
+                        <TextBox Text="{Binding VersionText, UpdateSourceTrigger=PropertyChanged}"
+                                 Width="100" VerticalAlignment="Center"/>
+                        <Button Content="Publish Client zip…" Command="{Binding PublishClientCommand}"
+                                Margin="12,0,0,0" MinWidth="130"/>
+                        <Button Content="Publish Mod zip…" Command="{Binding PublishModCommand}"
+                                Margin="8,0,0,0" MinWidth="120"/>
+                    </StackPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Client -->
+                        <Border Grid.Column="0" Background="{StaticResource ThemePanelBrush}"
+                                BorderBrush="{StaticResource ThemeBorderBrush}" BorderThickness="1"
+                                Padding="10" DataContext="{Binding ClientCard}">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Ellipse Width="9" Height="9" Fill="{Binding StatusBrush}"
+                                             VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding StatusLabel}" Margin="10,0,0,0"
+                                               Foreground="{Binding StatusBrush}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,10,0,0">
+                                    <Button Content="Bootstrap" Command="{Binding DataContext.BootstrapClientCommand, ElementName=VersionsRoot}"
+                                            MinWidth="80" Margin="0,0,6,0"/>
+                                    <Button Content="Source" Command="{Binding DataContext.OpenClientSourceCommand, ElementName=VersionsRoot}"
+                                            MinWidth="70" Margin="0,0,6,0"/>
+                                    <Button Content="Copy ver" Command="{Binding DataContext.CopyClientVersionCommand, ElementName=VersionsRoot}"
+                                            MinWidth="70"/>
+                                </StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="70"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Text="Version" Foreground="{StaticResource ThemeFgDimBrush}"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Version}" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Row="1" Text="Id" Foreground="{StaticResource ThemeFgDimBrush}" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding FullVersion}" FontFamily="Consolas" FontSize="11"
+                                               TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="2" Text="Size" Foreground="{StaticResource ThemeFgDimBrush}" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SizeText}" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="3" Text="SHA" Foreground="{StaticResource ThemeFgDimBrush}" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ShaText}" FontFamily="Consolas" FontSize="11" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="4" Text="Source" Foreground="{StaticResource ThemeFgDimBrush}" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SourcePath}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="5" Text="Zip" Foreground="{StaticResource ThemeFgDimBrush}" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding PackagePath}" FontSize="11" FontFamily="Consolas"
+                                               TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </Grid>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- Mod -->
+                        <Border Grid.Column="2" Background="{StaticResource ThemePanelBrush}"
+                                BorderBrush="{StaticResource ThemeBorderBrush}" BorderThickness="1"
+                                Padding="10" DataContext="{Binding ModCard}">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Ellipse Width="9" Height="9" Fill="{Binding StatusBrush}"
+                                             VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding StatusLabel}" Margin="10,0,0,0"
+                                               Foreground="{Binding StatusBrush}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,10,0,0">
+                                    <Button Content="Bootstrap" Command="{Binding DataContext.BootstrapModCommand, ElementName=VersionsRoot}"
+                                            MinWidth="80" Margin="0,0,6,0"/>
+                                    <Button Content="Source" Command="{Binding DataContext.OpenModSourceCommand, ElementName=VersionsRoot}"
+                                            MinWidth="70" Margin="0,0,6,0"/>
+                                    <Button Content="Copy ver" Command="{Binding DataContext.CopyModVersionCommand, ElementName=VersionsRoot}"
+                                            MinWidth="70"/>
+                                </StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="70"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Text="Version" Foreground="{StaticResource ThemeFgDimBrush}"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Version}" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Row="1" Text="Id" Foreground="{StaticResource ThemeFgDimBrush}" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding FullVersion}" FontFamily="Consolas" FontSize="11"
+                                               TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="2" Text="Size" Foreground="{StaticResource ThemeFgDimBrush}" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SizeText}" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="3" Text="SHA" Foreground="{StaticResource ThemeFgDimBrush}" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ShaText}" FontFamily="Consolas" FontSize="11" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="4" Text="Source" Foreground="{StaticResource ThemeFgDimBrush}" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SourcePath}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="5" Text="Zip" Foreground="{StaticResource ThemeFgDimBrush}" Margin="0,3,0,0"/>
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding PackagePath}" FontSize="11" FontFamily="Consolas"
+                                               TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </Grid>
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Audit">
+                <DockPanel Margin="6" DataContext="{Binding Audit}">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                        <Button Content="Refresh" Command="{Binding RefreshCommand}" MinWidth="72"/>
+                        <Button Content="Prev" Command="{Binding PrevPageCommand}" Margin="12,0,0,0" MinWidth="60"/>
+                        <Button Content="Next" Command="{Binding NextPageCommand}" Margin="6,0,0,0" MinWidth="60"/>
+                        <TextBlock Text="{Binding PageText}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                   Foreground="{StaticResource ThemeFgDimBrush}"/>
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding Items}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Time" Binding="{Binding Time}" Width="145"/>
+                            <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="120"/>
+                            <DataGridTextColumn Header="Target" Binding="{Binding Target}" Width="150"/>
+                            <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+        </TabControl>
+    </DockPanel>
+</Window>

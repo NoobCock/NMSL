@@ -1,0 +1,46 @@
+﻿=== PotSounds : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.AudioClip[] scrapes
+  field   public UnityEngine.AudioClip[] clunks
+  field   public UnityEngine.AudioClip[] hardclunks
+  field   public UnityEngine.AudioClip[] rolls
+  field   public UnityEngine.AudioClip[] splashes
+  field   private UnityEngine.AudioSource audioSource
+  field   private System.Single moveThreshold
+  field   private System.Single rollThreshold
+  field   private System.Single hardClunkThreshold
+  field   private System.Single lastContactTimer
+  field   private System.Single lastClunkTimer
+  field   private System.Single lastRollTimer
+  field   private System.Single lastSlideTimer
+  field   private System.Single lastSplashTimer
+  field   public UnityEngine.PhysicsMaterial2D staticFriction
+  field   public UnityEngine.PhysicsMaterial2D slidingFriction
+  field   public UnityEngine.ParticleSystem sparks
+  field   public UnityEngine.ParticleSystem debris
+  field   public UnityEngine.ParticleSystem water
+  field   private UnityEngine.ParticleSystem/EmitParams sparkParams
+  field   private UnityEngine.ParticleSystem/EmitParams debrisParams
+  field   private UnityEngine.ParticleSystem/ShapeModule waterModule
+  field   private UnityEngine.ParticleSystem/EmissionModule waterEmission
+  field   private UnityEngine.Vector3 baseVel
+  field   private System.Single tangent
+  field   public UnityEngine.PolygonCollider2D bottomCol
+  field   public UnityEngine.Rigidbody2D potRB
+  field   private System.Collections.Generic.Dictionary`2<UnityEngine.Collider2D,UnityEngine.ContactPoint2D[]> collisionPoints
+  field   private UnityEngine.ContactPoint2D[] contacts
+  field   private System.Boolean slide
+  method  private System.Void Start()
+  method  private System.Void LateUpdate()
+  method  private System.Void FixedUpdate()
+  method  private System.Void OnCollisionEnter2D(UnityEngine.Collision2D coll)
+  method  private System.Void Splash(System.Single mag)
+  method  private System.Void OnDrawGizmos()
+  method  private System.Void OnCollisionStay2D(UnityEngine.Collision2D coll)
+  method  private System.Void OnCollisionExit2D(UnityEngine.Collision2D coll)
+  method  private System.Void PlaySplash(System.Single volume)
+  method  private System.Void PlayClunk(System.Single volume)
+  method  private System.Void PlayHardClunk(System.Single volume)
+  method  private System.Void PlayScrape(System.Single volume)
+  method  private System.Void PlayRoll(System.Single volume)
+  method  public System.Void .ctor()
+

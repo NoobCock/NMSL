@@ -1,0 +1,170 @@
+﻿=== System.Void RewardLogic::Start() ===
+  .local [0] System.TimeSpan
+  .local [1] System.String
+  .local [2] System.Single
+  .local [3] System.Single
+  .local [4] UnityEngine.Resolution
+  IL_0000: call System.Boolean GOILevelImporter.Base::get_isDefault()
+  IL_0005: brtrue.s IL_0036
+  IL_0007: ldsfld Timer SettingsManager::timer
+  IL_000c: callvirt System.Boolean Timer::FinishRun()
+  IL_0011: pop
+  IL_0012: ldsfld Timer SettingsManager::timer
+  IL_0017: ldstr "LastTime"
+  IL_001c: call System.Single UnityEngine.PlayerPrefs::GetFloat(System.String)
+  IL_0021: ldc.r4 0
+  IL_0026: ldc.r4 999
+  IL_002b: newobj System.Void UnityEngine.Vector2::.ctor(System.Single,System.Single)
+  IL_0030: callvirt System.Boolean Timer::Update(System.Single,UnityEngine.Vector2)
+  IL_0035: pop
+  IL_0036: ldarg.0
+  IL_0037: ldstr "LastTime"
+  IL_003c: call System.Single UnityEngine.PlayerPrefs::GetFloat(System.String)
+  IL_0041: stfld System.Single RewardLogic::mostRecentTime
+  IL_0046: ldsfld System.Boolean SettingsManager::fastStart
+  IL_004b: brfalse.s IL_0065
+  IL_004d: ldarg.0
+  IL_004e: ldarg.0
+  IL_004f: ldfld System.Single RewardLogic::mostRecentTime
+  IL_0054: ldc.r4 6
+  IL_0059: ldsfld System.Single SettingsManager::fastStartTime
+  IL_005e: sub
+  IL_005f: add
+  IL_0060: stfld System.Single RewardLogic::mostRecentTime
+  IL_0065: ldarg.0
+  IL_0066: ldfld System.Single RewardLogic::mostRecentTime
+  IL_006b: conv.r8
+  IL_006c: call System.TimeSpan System.TimeSpan::FromSeconds(System.Double)
+  IL_0071: stloc.0
+  IL_0072: ldstr "{0:D2}h:{1:D2}m:{2:D2}.{3:D3}s"
+  IL_0077: ldc.i4.4
+  IL_0078: newarr System.Object
+  IL_007d: dup
+  IL_007e: ldc.i4.0
+  IL_007f: ldloca.s V_0
+  IL_0081: call System.Int32 System.TimeSpan::get_Hours()
+  IL_0086: box System.Int32
+  IL_008b: stelem.ref
+  IL_008c: dup
+  IL_008d: ldc.i4.1
+  IL_008e: ldloca.s V_0
+  IL_0090: call System.Int32 System.TimeSpan::get_Minutes()
+  IL_0095: box System.Int32
+  IL_009a: stelem.ref
+  IL_009b: dup
+  IL_009c: ldc.i4.2
+  IL_009d: ldloca.s V_0
+  IL_009f: call System.Int32 System.TimeSpan::get_Seconds()
+  IL_00a4: box System.Int32
+  IL_00a9: stelem.ref
+  IL_00aa: dup
+  IL_00ab: ldc.i4.3
+  IL_00ac: ldloca.s V_0
+  IL_00ae: call System.Int32 System.TimeSpan::get_Milliseconds()
+  IL_00b3: box System.Int32
+  IL_00b8: stelem.ref
+  IL_00b9: call System.String System.String::Format(System.String,System.Object[])
+  IL_00be: stloc.1
+  IL_00bf: call System.Boolean UnityEngine.Application::get_isEditor()
+  IL_00c4: brfalse.s IL_00cc
+  IL_00c6: ldstr "02h:21m:45.233s"
+  IL_00cb: stloc.1
+  IL_00cc: ldarg.0
+  IL_00cd: ldfld TMPro.TextMeshProUGUI RewardLogic::timeText
+  IL_00d2: call System.String I2.Loc.ScriptLocalization::get_CLEAR_TIME()
+  IL_00d7: ldloc.1
+  IL_00d8: call System.String System.String::Concat(System.String,System.String)
+  IL_00dd: callvirt System.Void TMPro.TMP_Text::set_text(System.String)
+  IL_00e2: ldarg.0
+  IL_00e3: ldfld TMPro.TextMeshProUGUI RewardLogic::winsText
+  IL_00e8: ldstr ""
+  IL_00ed: callvirt System.Void TMPro.TMP_Text::set_text(System.String)
+  IL_00f2: ldstr "LastTime"
+  IL_00f7: call System.Boolean UnityEngine.PlayerPrefs::HasKey(System.String)
+  IL_00fc: brfalse.s IL_010b
+  IL_00fe: ldstr "LastTime"
+  IL_0103: call System.Single UnityEngine.PlayerPrefs::GetFloat(System.String)
+  IL_0108: stloc.2
+  IL_0109: br.s IL_0111
+  IL_010b: ldc.r4 999999
+  IL_0110: stloc.2
+  IL_0111: ldstr "BestTime"
+  IL_0116: call System.Boolean UnityEngine.PlayerPrefs::HasKey(System.String)
+  IL_011b: brfalse.s IL_012a
+  IL_011d: ldstr "BestTime"
+  IL_0122: call System.Single UnityEngine.PlayerPrefs::GetFloat(System.String)
+  IL_0127: stloc.3
+  IL_0128: br.s IL_012c
+  IL_012a: ldloc.2
+  IL_012b: stloc.3
+  IL_012c: ldloc.2
+  IL_012d: ldloc.3
+  IL_012e: bge.un.s IL_0132
+  IL_0130: ldloc.2
+  IL_0131: stloc.3
+  IL_0132: ldstr "BestTime"
+  IL_0137: ldloc.3
+  IL_0138: call System.Void UnityEngine.PlayerPrefs::SetFloat(System.String,System.Single)
+  IL_013d: call System.Void UnityEngine.PlayerPrefs::Save()
+  IL_0142: ldarg.0
+  IL_0143: ldstr "FadeUp"
+  IL_0148: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.String)
+  IL_014d: pop
+  IL_014e: ldstr "NativeWidth"
+  IL_0153: call System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String)
+  IL_0158: conv.r4
+  IL_0159: ldstr "NativeHeight"
+  IL_015e: call System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String)
+  IL_0163: conv.r4
+  IL_0164: div
+  IL_0165: ldc.r4 1.8
+  IL_016a: ble.un.s IL_01e9
+  IL_016c: call UnityEngine.Resolution UnityEngine.Screen::get_currentResolution()
+  IL_0171: stloc.s V_4
+  IL_0173: ldloca.s V_4
+  IL_0175: call System.Int32 UnityEngine.Resolution::get_height()
+  IL_017a: ldc.i4 720
+  IL_017f: bge.s IL_01ab
+  IL_0181: ldstr "NativeWidth"
+  IL_0186: call System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String)
+  IL_018b: ldstr "NativeHeight"
+  IL_0190: call System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String)
+  IL_0195: call System.Boolean UnityEngine.Screen::get_fullScreen()
+  IL_019a: ldstr "NativeRefresh"
+  IL_019f: call System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String)
+  IL_01a4: call System.Void UnityEngine.Screen::SetResolution(System.Int32,System.Int32,System.Boolean,System.Int32)
+  IL_01a9: br.s IL_0211
+  IL_01ab: ldstr "NativeWidth"
+  IL_01b0: call System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String)
+  IL_01b5: conv.r4
+  IL_01b6: ldstr "NativeHeight"
+  IL_01bb: call System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String)
+  IL_01c0: conv.r4
+  IL_01c1: div
+  IL_01c2: ldc.r4 2
+  IL_01c7: ble.un.s IL_0211
+  IL_01c9: ldc.i4 1920
+  IL_01ce: ldc.i4 1080
+  IL_01d3: call System.Boolean UnityEngine.Screen::get_fullScreen()
+  IL_01d8: ldstr "NativeRefresh"
+  IL_01dd: call System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String)
+  IL_01e2: call System.Void UnityEngine.Screen::SetResolution(System.Int32,System.Int32,System.Boolean,System.Int32)
+  IL_01e7: br.s IL_0211
+  IL_01e9: ldstr "NativeWidth"
+  IL_01ee: call System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String)
+  IL_01f3: ldstr "NativeHeight"
+  IL_01f8: call System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String)
+  IL_01fd: call System.Boolean UnityEngine.Screen::get_fullScreen()
+  IL_0202: ldstr "NativeRefresh"
+  IL_0207: call System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String)
+  IL_020c: call System.Void UnityEngine.Screen::SetResolution(System.Int32,System.Int32,System.Boolean,System.Int32)
+  IL_0211: ldc.i4.0
+  IL_0212: call System.Void UnityEngine.Cursor::set_lockState(UnityEngine.CursorLockMode)
+  IL_0217: ldc.i4.1
+  IL_0218: call System.Void UnityEngine.Cursor::set_visible(System.Boolean)
+  IL_021d: ldstr "Getting Steam Stats"
+  IL_0222: call System.Void UnityEngine.Debug::Log(System.Object)
+  IL_0227: ldarg.0
+  IL_0228: call System.Void RewardLogic::GetSteamStats()
+  IL_022d: ret
+

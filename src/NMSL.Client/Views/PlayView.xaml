@@ -1,0 +1,178 @@
+<UserControl x:Class="NMSL.Client.Views.PlayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ===== main content ===== -->
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="640" Margin="24" VerticalAlignment="Center">
+
+                <!-- match result banner -->
+                <Border Visibility="{Binding ResultVisible, Converter={StaticResource BoolToVis}}"
+                        Background="{StaticResource CardBrush}"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        CornerRadius="8" Padding="20" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="{Binding ResultTitle}"
+                                   Foreground="{Binding ResultBrush}"
+                                   FontSize="28" FontWeight="Black" HorizontalAlignment="Center" />
+                        <TextBlock Text="{Binding ResultDetail}"
+                                   Foreground="{StaticResource SubTextBrush}"
+                                   HorizontalAlignment="Center" TextAlignment="Center"
+                                   TextWrapping="Wrap" Margin="0,10,0,14" />
+                        <Button Content="DISMISS" MinWidth="130" HorizontalAlignment="Center"
+                                Command="{Binding DismissResultCommand}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- ranked duel -->
+                <Border Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        CornerRadius="8" Padding="24" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="RANKED DUEL" Style="{StaticResource SectionLabel}" Margin="0,0,0,12" />
+                        <Button Style="{StaticResource BigQueueButton}"
+                                Content="{Binding QueueButtonText}"
+                                Command="{Binding ToggleQueueCommand}" />
+                        <TextBlock Text="{Binding QueueTimeText}"
+                                   FontSize="30" FontWeight="Bold" HorizontalAlignment="Center"
+                                   Margin="0,12,0,0"
+                                   Visibility="{Binding IsQueued, Converter={StaticResource BoolToVis}}" />
+                        <TextBlock Text="{Binding QueueInfoText}"
+                                   Foreground="{StaticResource SubTextBrush}"
+                                   HorizontalAlignment="Center" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- vs bot -->
+                <Border Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        CornerRadius="8" Padding="24" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="VS BOT" Style="{StaticResource SectionLabel}" Margin="0,0,0,12" />
+                        <ListBox ItemsSource="{Binding BotTiers}"
+                                 SelectedItem="{Binding SelectedBotTier, Mode=TwoWay}"
+                                 Background="Transparent" BorderThickness="0" Padding="0"
+                                 Margin="0,0,-8,0"
+                                 KeyboardNavigation.DirectionalNavigation="Cycle"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Cursor" Value="Hand" />
+                                    <Setter Property="Margin" Value="0,0,8,0" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="bd"
+                                                        Background="{StaticResource CardBrush}"
+                                                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                                                        CornerRadius="4" Padding="0,9">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="bd" Property="Background" Value="{StaticResource HoverBrush}" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="bd" Property="Background" Value="{StaticResource PressedBrush}" />
+                                                        <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" FontWeight="Bold" HorizontalAlignment="Center" />
+                                        <TextBlock Text="{Binding EloText}"
+                                                   Foreground="{StaticResource SubTextBrush}" FontSize="11"
+                                                   HorizontalAlignment="Center" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <Button Content="PLAY VS BOT" MinHeight="46" FontSize="15" Margin="0,12,0,0"
+                                Command="{Binding PlayVsBotCommand}" />
+                        <TextBlock Text="Unrated duel against a bot streaming a real run from the chosen tier — same accept flow and in-game ghost as a ranked duel."
+                                   Foreground="{StaticResource SubTextBrush}" FontSize="12"
+                                   TextWrapping="Wrap" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- speedrun -->
+                <Border Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        CornerRadius="8" Padding="24">
+                    <StackPanel>
+                        <TextBlock Text="SPEEDRUN" Style="{StaticResource SectionLabel}" Margin="0,0,0,12" />
+                        <Button Content="START SPEEDRUN RUN" MinHeight="46" FontSize="15"
+                                Command="{Binding SpeedrunCommand}" />
+                        <TextBlock Text="The timer starts at GO in-game; the run and its replay upload automatically."
+                                   Foreground="{StaticResource SubTextBrush}" FontSize="12"
+                                   TextWrapping="Wrap" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ===== status strip ===== -->
+        <Border Grid.Row="1"
+                Background="{StaticResource PanelBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0"
+                Padding="14,9">
+            <TextBlock Text="{Binding Status}" Foreground="{StaticResource SubTextBrush}" TextWrapping="Wrap" />
+        </Border>
+
+        <!-- ===== match found overlay ===== -->
+        <Grid Grid.RowSpan="2" Background="#D912161D"
+              Visibility="{Binding MatchFoundVisible, Converter={StaticResource BoolToVis}}">
+            <Border Width="430"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource AccentBrush}" BorderThickness="1"
+                    CornerRadius="10" Padding="28,24">
+                <StackPanel>
+                    <TextBlock Text="MATCH FOUND" Foreground="{StaticResource AccentBrush}"
+                               FontSize="22" FontWeight="Black" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding OpponentName}"
+                               FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,12,0,2" />
+                    <TextBlock Text="{Binding OpponentMeta}"
+                               Foreground="{StaticResource SubTextBrush}" HorizontalAlignment="Center" />
+                    <ProgressBar Value="{Binding AcceptProgress, Mode=OneWay}" Maximum="100" Margin="0,18,0,6" />
+                    <TextBlock Text="{Binding AcceptSecondsText}"
+                               Foreground="{StaticResource SubTextBrush}" HorizontalAlignment="Center" />
+                    <TextBlock Text="Accepted — waiting for opponent…"
+                               Foreground="{StaticResource WarnBrush}" HorizontalAlignment="Center"
+                               Margin="0,8,0,0"
+                               Visibility="{Binding HasResponded, Converter={StaticResource BoolToVis}}" />
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="ACCEPT" MinHeight="42"
+                                Style="{StaticResource AccentButton}"
+                                Command="{Binding AcceptCommand}" />
+                        <Button Grid.Column="2" Content="DECLINE" MinHeight="42"
+                                Command="{Binding DeclineCommand}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

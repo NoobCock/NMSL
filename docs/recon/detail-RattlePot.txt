@@ -1,0 +1,11 @@
+﻿=== RattlePot : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.AudioClip rattle1
+  field   public UnityEngine.AudioClip rattle2
+  field   public UnityEngine.AudioClip groan
+  field   private UnityEngine.AudioSource aud
+  method  private System.Void Start()
+  method  public System.Void Rattle1()
+  method  public System.Void Rattle2()
+  method  public System.Void Groan()
+  method  public System.Void .ctor()
+

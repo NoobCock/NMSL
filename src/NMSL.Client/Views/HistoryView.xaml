@@ -1,0 +1,59 @@
+<UserControl x:Class="NMSL.Client.Views.HistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="4,10,4,4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <Button DockPanel.Dock="Right" Content="REFRESH" Command="{Binding RefreshCommand}" />
+            <TextBlock Text="{Binding Status}"
+                       Foreground="{StaticResource SubTextBrush}"
+                       VerticalAlignment="Center" />
+        </DockPanel>
+
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Rows}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="When" Binding="{Binding WhenText}" Width="150" />
+                <DataGridTextColumn Header="Opponent" Binding="{Binding OpponentName}" Width="*" />
+                <DataGridTextColumn Header="Outcome" Binding="{Binding OutcomeText}" Width="100">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{Binding OutcomeBrush}" />
+                            <Setter Property="FontWeight" Value="Bold" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Elo Δ" Binding="{Binding EloDeltaText}" Width="80">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{Binding EloDeltaBrush}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Your time" Binding="{Binding YourTimeText}" Width="120" />
+                <DataGridTextColumn Header="Opp time" Binding="{Binding OppTimeText}" Width="120" />
+                <DataGridTemplateColumn Header="View" Width="Auto" MinWidth="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="VIEW DUEL"
+                                    Padding="6,1" FontSize="10" Margin="4,0"
+                                    MinWidth="64" Height="22"
+                                    Command="{Binding DataContext.SpectateDuelCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                    CommandParameter="{Binding}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Grid.Row="2"
+                   Text="View duel downloads both players' replays and opens the in-game viewer."
+                   Foreground="{StaticResource SubTextBrush}" FontSize="12"
+                   Margin="2,8,0,0" />
+    </Grid>
+</UserControl>

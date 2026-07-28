@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>NMSL.Client</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BinariesComponent>Client</BinariesComponent>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NMSL.Shared\NMSL.Shared.csproj" />
+    <!-- Build updater with the client so self-update is always next to the exe. -->
+    <ProjectReference Include="..\NMSL.Updater\NMSL.Updater.csproj"
+                      ReferenceOutputAssembly="false"
+                      SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+  <!-- Mod DLLs are NOT staged next to the client. The server hosts them and the
+       client pulls into %APPDATA%\NMSLBattlefield\Inject on login / before inject. -->
+
+  <!-- Copy updater host + stamp version.txt after build (before Binaries mirror). -->
+  <Target Name="StageClientPayload" AfterTargets="Build" BeforeTargets="CopyToBinaries">
+    <PropertyGroup>
+      <_UpdaterOut>$(MSBuildThisFileDirectory)..\NMSL.Updater\bin\$(Configuration)\net10.0\</_UpdaterOut>
+      <_ClientVersion>0.9.2</_ClientVersion>
+      <_AppVersionsCs>$(MSBuildThisFileDirectory)..\NMSL.Shared\AppVersions.cs</_AppVersionsCs>
+    </PropertyGroup>
+    <PropertyGroup Condition="Exists('$(_AppVersionsCs)')">
+      <_ParsedVer>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(_AppVersionsCs)')), 'Client\s*=\s*&quot;([^&quot;]+)&quot;').Groups[1].Value)</_ParsedVer>
+      <_ClientVersion Condition="'$(_ParsedVer)' != ''">$(_ParsedVer)</_ClientVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <_UpdaterFiles Include="$(_UpdaterOut)NMSL.Updater.exe" Condition="Exists('$(_UpdaterOut)NMSL.Updater.exe')" />
+      <_UpdaterFiles Include="$(_UpdaterOut)NMSL.Updater.dll" Condition="Exists('$(_UpdaterOut)NMSL.Updater.dll')" />
+      <_UpdaterFiles Include="$(_UpdaterOut)NMSL.Updater.deps.json" Condition="Exists('$(_UpdaterOut)NMSL.Updater.deps.json')" />
+      <_UpdaterFiles Include="$(_UpdaterOut)NMSL.Updater.runtimeconfig.json" Condition="Exists('$(_UpdaterOut)NMSL.Updater.runtimeconfig.json')" />
+      <_UpdaterFiles Include="$(_UpdaterOut)NMSL.Updater.pdb" Condition="Exists('$(_UpdaterOut)NMSL.Updater.pdb')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_UpdaterFiles)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="false"
+          Condition="'@(_UpdaterFiles)' != ''" />
+    <WriteLinesToFile File="$(TargetDir)version.txt" Lines="$(_ClientVersion)" Overwrite="true" />
+    <Message Importance="high" Text="Staged client payload v$(_ClientVersion) (+ updater) → $(TargetDir)" />
+  </Target>
+
+  <!-- Server hosts the client zip: keep Binaries\Server\Client in sync on every client build. -->
+  <Target Name="StageClientToServerFolders" AfterTargets="CopyToBinaries">
+    <PropertyGroup>
+      <_RepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\'))</_RepoRoot>
+      <_ServerClientBinaries>$(_RepoRoot)Binaries\Server\Client\</_ServerClientBinaries>
+      <_ClientVersion>0.9.2</_ClientVersion>
+      <_AppVersionsCs>$(MSBuildThisFileDirectory)..\NMSL.Shared\AppVersions.cs</_AppVersionsCs>
+    </PropertyGroup>
+    <PropertyGroup Condition="Exists('$(_AppVersionsCs)')">
+      <_ParsedVer>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(_AppVersionsCs)')), 'Client\s*=\s*&quot;([^&quot;]+)&quot;').Groups[1].Value)</_ParsedVer>
+      <_ClientVersion Condition="'$(_ParsedVer)' != ''">$(_ParsedVer)</_ClientVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <_ClientPayload Include="$(TargetDir)**\*.*"
+                      Exclude="$(TargetDir)pending-client-update\**;$(TargetDir)*.partial;$(TargetDir)pending-update.txt" />
+    </ItemGroup>
+
+    <MakeDir Directories="$(_ServerClientBinaries)" />
+    <Copy SourceFiles="@(_ClientPayload)"
+          DestinationFiles="@(_ClientPayload->'$(_ServerClientBinaries)%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="false" />
+    <WriteLinesToFile File="$(_ServerClientBinaries)version.txt" Lines="$(_ClientVersion)" Overwrite="true" />
+
+    <Message Importance="high"
+             Text="Staged client v$(_ClientVersion) → $(_ServerClientBinaries) (server-hosted self-update package)" />
+  </Target>
+</Project>

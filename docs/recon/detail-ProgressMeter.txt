@@ -1,0 +1,27 @@
+﻿=== ProgressMeter : UnityEngine.MonoBehaviour ===
+  field   private FluffyUnderware.Curvy.CurvySpline spline
+  field   public UnityEngine.Transform player
+  field   public System.Single progress
+  field   public System.Single currentTF
+  field   private System.Single lastSlowProgress
+  field   private System.Single lastFastProgress
+  field   private System.Single newDeltaFastProgress
+  field   private System.Single newDeltaSlowProgress
+  field   private System.Single averageFastDelta
+  field   private System.Single averageSlowDelta
+  field   private System.Int32 secondsToWatch
+  field   private System.Int32 framesToWatch
+  field   private System.Single secs
+  field   private System.Collections.Generic.List`1<System.Single> deltaSlowProgress
+  field   private System.Collections.Generic.List`1<System.Single> deltaFastProgress
+  field   private System.Single lossThreshold
+  field   private System.Single progressThreshold
+  field   private System.Single secondsUntilNewProgressThreshold
+  field   private System.Boolean paused
+  field   public Narrator narrator
+  method  private System.Void Start()
+  method  private System.Void LateUpdate()
+  method  public System.Void Pause(System.Boolean shouldPause)
+  method  private System.Void ResetSlowProgress()
+  method  public System.Void .ctor()
+

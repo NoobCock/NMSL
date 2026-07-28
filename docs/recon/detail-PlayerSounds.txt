@@ -1,0 +1,67 @@
+﻿=== PlayerSounds : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.AudioClip[] hardStrainSounds
+  field   public UnityEngine.AudioClip[] strainSounds
+  field   public UnityEngine.AudioClip[] releaseSounds
+  field   public UnityEngine.AudioClip[] painSounds
+  field   public UnityEngine.AudioClip[] impactSounds
+  field   public UnityEngine.AudioClip[] sadSounds
+  field   public UnityEngine.AudioClip[] grunts
+  field   public UnityEngine.AudioClip[] jumpSounds
+  field   public UnityEngine.AudioClip[] whuSounds
+  field   public UnityEngine.HingeJoint2D hj
+  field   public UnityEngine.SliderJoint2D sj
+  field   private UnityEngine.Rigidbody2D rb
+  field   private UnityEngine.Vector2 deltaVelocity
+  field   private UnityEngine.Vector2 smoothDeltaVelocity
+  field   private UnityEngine.Vector2 oldVelocity
+  field   private System.Single lastSoundTimer
+  field   private UnityEngine.AudioSource audioSource
+  field   private System.Int32 lastSoundIndex
+  field   public UnityEngine.Transform hammerTransform
+  field   private UnityEngine.Vector2 oldHammerPos
+  field   private System.Single strain
+  field   private System.Single oldStrain
+  field   private System.Single oldDeltaStrain
+  field   private System.Single deltaStrainAccumulator
+  field   private System.Single hurtThreshold
+  field   private System.Single jumpThreshold
+  field   private System.Single releaseThreshold
+  field   private System.Single strainThreshold
+  field   private System.Single hardStrainThreshold
+  field   private System.Single hardStrainSpeedThreshold
+  field   private System.Single impactThreshold
+  field   private System.Single fallTime
+  field   private System.Single fallTimer
+  field   private System.Boolean whuhThisFall
+  field   private System.Boolean sadThisFall
+  field   public UnityEngine.LayerMask fallLayer
+  field   public UnityEngine.UI.Image strainbar
+  field   public UnityEngine.UI.Image deltaStrainbar
+  field   public UnityEngine.UI.Image fallBar
+  field   public UnityEngine.UI.Image jerkBar
+  field   public System.Boolean isTouching
+  field   public UnityEngine.SkinnedMeshRenderer skin
+  field   public UnityEngine.Transform neck
+  field   public PoseControl pose
+  field   private Saviour saviour
+  field   private System.Single blinkTimer
+  field   private System.Single mouthTimer
+  field   private UnityEngine.ContactPoint2D[] contacts
+  method  private System.Void Start()
+  method  private System.Void Update()
+  method  private System.Void LateUpdate()
+  method  private System.Void LateFixedUpdate()
+  method  private System.Void FixedUpdate()
+  method  private System.Void OnCollisionEnter2D(UnityEngine.Collision2D coll)
+  method  private System.Void OnCollisionStay2D(UnityEngine.Collision2D coll)
+  method  private System.Void PlayStrainSound(System.Single volume, System.Boolean hardStrain)
+  method  private System.Void PlayReleaseSound(System.Single volume)
+  method  private System.Void PlayPainSound(System.Single volume)
+  method  private System.Void PlayImpactSound(System.Single volume)
+  method  private System.Void PlaySadSound(System.Single volume)
+  method  private System.Void PlayWhuh(System.Single volume)
+  method  private System.Void PlayGrunt(System.Single volume)
+  method  private System.Void PlayJump(System.Single volume)
+  method  public System.Void .ctor()
+  method  private System.Void PlayEmoteSound()
+

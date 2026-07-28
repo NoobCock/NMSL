@@ -1,0 +1,6 @@
+﻿=== FakeCursor : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.Rigidbody2D tip
+  field   public UnityEngine.Rigidbody2D rb
+  method  private System.Void Start()
+  method  public System.Void .ctor()
+

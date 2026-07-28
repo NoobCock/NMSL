@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NMSL.Client/NMSL.Client.csproj" />
+    <Project Path="src/NMSL.Mod/NMSL.Mod.csproj" />
+    <Project Path="src/NMSL.Server.Core/NMSL.Server.Core.csproj" />
+    <Project Path="src/NMSL.Server/NMSL.Server.csproj" />
+    <Project Path="src/NMSL.Shared/NMSL.Shared.csproj" />
+    <Project Path="src/NMSL.Shared.Game/NMSL.Shared.Game.csproj" />
+    <Project Path="src/NMSL.Updater/NMSL.Updater.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NMSL.Server.Tests/NMSL.Server.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/BotDuelE2E/BotDuelE2E.csproj" />
+    <Project Path="tools/ChallengeBot/ChallengeBot.csproj" />
+    <Project Path="tools/DuelBot/DuelBot.csproj" />
+    <Project Path="tools/E2eSpeedrun/E2eSpeedrun.csproj" />
+    <Project Path="tools/NMSL.Recon/NMSL.Recon.csproj" />
+    <Project Path="tools/RoomBot/RoomBot.csproj" />
+  </Folder>
+</Solution>

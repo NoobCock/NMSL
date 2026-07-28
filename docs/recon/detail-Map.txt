@@ -1,0 +1,1067 @@
+﻿=== GOILevelImporter.MapExplorer : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.GameObject CloseButton
+  field   public UnityEngine.GameObject Description
+  field   public UnityEngine.GameObject RefrenceContent
+  field   public System.Collections.Generic.List`1<GOILevelImporter.MapExplorer/MapInfos> mapInfos
+  field   public UnityEngine.GameObject DownloadButton
+  field   public UnityEngine.GameObject VideoButton
+  field   private static GOILevelImporter.MapExplorer <instence>k__BackingField
+  prop    GOILevelImporter.MapExplorer instence { get; set; }
+  method  public System.Void Start()
+  method  public System.Int32 FindRepeatCount(System.String str, System.String word)
+  method  public System.Void GetMapInfo()
+  method  public System.Void AddMapInfos(System.String data)
+  method  public System.Void SetupMenu()
+  method  public System.Void .ctor()
+  method  public System.Collections.IEnumerator SetCrossUi()
+  method  private System.Void DisableDescription()
+  method  public System.Void AddNewMap(System.Int32 num)
+  method  public System.String YouTubeVideoId(System.String url)
+  method  private System.Collections.IEnumerator LoadFromLikeCoroutine(System.Int32 num, System.String url, UnityEngine.GameObject game)
+  method  public System.Void EnableDescription(UnityEngine.UI.Button button, UnityEngine.GameObject game, System.Int32 num)
+  method  public System.Void EnableGameObject(UnityEngine.GameObject game, UnityEngine.UI.Button button, System.Int32 num)
+  method  public System.Void SetupDoYouButton()
+  method  private System.Void <SetCrossUi>b__6_0()
+  method  public System.Void OpenUrl(System.String url)
+  method  public static GOILevelImporter.MapExplorer get_instence()
+  method  public static System.Void set_instence(GOILevelImporter.MapExplorer value)
+
+=== GOILevelImporter.MapExplorer/<>c : System.Object ===
+  field   public static GOILevelImporter.MapExplorer/<>c <>9
+  field   public static System.Func`2<GOILevelImporter.MapExplorer/MapInfos,System.String> <>9__4_0
+  method  private static System.Void .cctor()
+  method  public System.Void .ctor()
+  method  protected/internal System.String <SetupMenu>b__4_0(GOILevelImporter.MapExplorer/MapInfos i)
+
+=== GOILevelImporter.MapExplorer/<>c__DisplayClass11_0 : System.Object ===
+  field   public GOILevelImporter.MapExplorer <>4__this
+  field   public UnityEngine.GameObject game
+  field   public UnityEngine.UI.Button button
+  field   public System.Int32 num
+  method  public System.Void .ctor()
+  method  protected/internal System.Void <EnableDescription>b__0()
+
+=== GOILevelImporter.MapExplorer/<>c__DisplayClass12_0 : System.Object ===
+  field   public GOILevelImporter.MapExplorer <>4__this
+  field   public System.Int32 num
+  method  public System.Void .ctor()
+  method  protected/internal System.Void <EnableGameObject>b__0()
+  method  protected/internal System.Void <EnableGameObject>b__1()
+
+=== GOILevelImporter.MapExplorer/<LoadFromLikeCoroutine>d__10 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public System.String url
+  field   public UnityEngine.GameObject game
+  field   private UnityEngine.WWW <wwwLoader>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== GOILevelImporter.MapExplorer/<LoadFromLikeCoroutine>d__10__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public System.String url
+  field   public UnityEngine.GameObject game
+  field   private UnityEngine.WWW <wwwLoader>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== GOILevelImporter.MapExplorer/<SetCrossUi>d__6 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public GOILevelImporter.MapExplorer <>4__this
+  field   private UnityEngine.GameObject <game>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== GOILevelImporter.MapExplorer/<SetCrossUi>d__6__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public GOILevelImporter.MapExplorer <>4__this
+  field   private UnityEngine.GameObject <game>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== GOILevelImporter.MapExplorer/MapInfos : System.Object ===
+  field   public System.String MapNames
+  field   public System.String MapAuthors
+  field   public System.String MapsDimension
+  field   public System.String MapsLength
+  field   public System.String MapsComments
+  field   public System.String MapsCategory
+  field   public System.String MapsVideo
+  field   public System.String MapsDoLink
+  method  public System.Void .ctor()
+
+=== I2.Loc.ArabicMapping : System.Object ===
+  field   public System.Int32 from
+  field   public System.Int32 to
+  method  public System.Void .ctor(System.Int32 from, System.Int32 to)
+
+=== LightmapDefaults : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.Color top
+  field   public UnityEngine.Color middle
+  field   public UnityEngine.Color bottom
+  method  private System.Void Start()
+  method  private System.Void Update()
+  method  public System.Void .ctor()
+
+=== Map : - ===
+  prop    System.String name { get; }
+  prop    System.String version { get; }
+  prop    System.String author { get; }
+  prop    System.String web { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splits { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splitsSideways { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,SaveState> teleportSaveStates { get; }
+  method  public System.Boolean Load()
+  method  public System.Boolean UnLoad()
+  method  public System.String get_name()
+  method  public System.String get_version()
+  method  public System.String get_author()
+  method  public System.String get_web()
+  method  public System.String Update(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splits()
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splitsSideways()
+  method  public System.Collections.Generic.Dictionary`2<System.String,SaveState> get_teleportSaveStates()
+  method  public System.String FixedUpdate(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String onGUI(System.Single deltaTime, UnityEngine.GameObject player)
+
+=== MapBigTree : System.Object ===
+  implements: Map
+  field   private System.String <name>k__BackingField
+  field   private System.String <version>k__BackingField
+  field   private System.String <author>k__BackingField
+  field   private System.String <web>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splits>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splitsSideways>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,SaveState> <teleportSaveStates>k__BackingField
+  prop    System.String name { get; }
+  prop    System.String version { get; }
+  prop    System.String author { get; }
+  prop    System.String web { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splits { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splitsSideways { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,SaveState> teleportSaveStates { get; set; }
+  method  public System.Boolean Load()
+  method  public System.Void .ctor()
+  method  public System.Boolean UnLoad()
+  method  public System.String get_name()
+  method  public System.String get_version()
+  method  public System.String get_author()
+  method  public System.String get_web()
+  method  public System.String Update(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splits()
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splitsSideways()
+  method  public System.Collections.Generic.Dictionary`2<System.String,SaveState> get_teleportSaveStates()
+  method  public System.Void set_teleportSaveStates(System.Collections.Generic.Dictionary`2<System.String,SaveState> value)
+  method  private System.Void updateConfig(System.String level)
+  method  public System.String FixedUpdate(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String onGUI(System.Single deltaTime, UnityEngine.GameObject player)
+
+=== MapBuckets : System.Object ===
+  implements: Map
+  field   private System.String <name>k__BackingField
+  field   private System.String <version>k__BackingField
+  field   private System.String <author>k__BackingField
+  field   private System.String <web>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splits>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splitsSideways>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,SaveState> <teleportSaveStates>k__BackingField
+  prop    System.String name { get; }
+  prop    System.String version { get; }
+  prop    System.String author { get; }
+  prop    System.String web { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splits { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splitsSideways { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,SaveState> teleportSaveStates { get; set; }
+  method  public System.Boolean Load()
+  method  public System.Void .ctor()
+  method  public System.Boolean UnLoad()
+  method  public System.String get_name()
+  method  public System.String get_version()
+  method  public System.String get_author()
+  method  public System.String get_web()
+  method  public System.String Update(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splits()
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splitsSideways()
+  method  public System.Collections.Generic.Dictionary`2<System.String,SaveState> get_teleportSaveStates()
+  method  public System.Void set_teleportSaveStates(System.Collections.Generic.Dictionary`2<System.String,SaveState> value)
+  method  private System.Void updateConfig(System.String level)
+  method  public System.String FixedUpdate(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String onGUI(System.Single deltaTime, UnityEngine.GameObject player)
+
+=== MapDefault : System.Object ===
+  implements: Map
+  field   private System.String <name>k__BackingField
+  field   private System.String <version>k__BackingField
+  field   private System.String <author>k__BackingField
+  field   private System.String <web>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splits>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splitsSideways>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,SaveState> <teleportSaveStates>k__BackingField
+  prop    System.String name { get; }
+  prop    System.String version { get; }
+  prop    System.String author { get; }
+  prop    System.String web { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splits { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splitsSideways { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,SaveState> teleportSaveStates { get; set; }
+  method  public System.Boolean Load()
+  method  public System.Void .ctor()
+  method  public System.Boolean UnLoad()
+  method  public System.String get_name()
+  method  public System.String get_version()
+  method  public System.String get_author()
+  method  public System.String get_web()
+  method  public System.String Update(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splits()
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splitsSideways()
+  method  public System.Collections.Generic.Dictionary`2<System.String,SaveState> get_teleportSaveStates()
+  method  public System.Void set_teleportSaveStates(System.Collections.Generic.Dictionary`2<System.String,SaveState> value)
+  method  private System.Void updateConfig(System.String level)
+  method  public System.String FixedUpdate(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String onGUI(System.Single deltaTime, UnityEngine.GameObject player)
+  method  private System.String DeobfuscateVelocityData(System.String base64)
+
+=== MapDefault/<>c : System.Object ===
+  field   public static MapDefault/<>c <>9
+  field   public static System.Func`2<System.Single[],UnityEngine.Vector2> <>9__26_0
+  field   public static System.Func`2<System.Single[],UnityEngine.Vector2> <>9__26_1
+  method  private static System.Void .cctor()
+  method  public System.Void .ctor()
+  method  protected/internal UnityEngine.Vector2 <updateConfig>b__26_0(System.Single[] v)
+  method  protected/internal UnityEngine.Vector2 <updateConfig>b__26_1(System.Single[] p)
+
+=== MapHard : System.Object ===
+  implements: Map
+  field   private System.String <name>k__BackingField
+  field   private System.String <version>k__BackingField
+  field   private System.String <author>k__BackingField
+  field   private System.String <web>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splits>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splitsSideways>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,SaveState> <teleportSaveStates>k__BackingField
+  field   private System.Boolean rock1Deleted
+  field   private System.Boolean rock2Deleted
+  field   private System.Single lastDelete
+  field   private UnityEngine.GameObject rock1
+  field   private UnityEngine.GameObject rock2
+  field   private UnityEngine.GameObject rock3
+  field   private System.Boolean rock3Deleted
+  prop    System.String name { get; }
+  prop    System.String version { get; }
+  prop    System.String author { get; }
+  prop    System.String web { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splits { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splitsSideways { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,SaveState> teleportSaveStates { get; set; }
+  method  public System.Boolean Load()
+  method  public System.Void .ctor()
+  method  public System.Boolean UnLoad()
+  method  public System.String get_name()
+  method  public System.String get_version()
+  method  public System.String get_author()
+  method  public System.String get_web()
+  method  public System.String Update(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splits()
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splitsSideways()
+  method  public System.Collections.Generic.Dictionary`2<System.String,SaveState> get_teleportSaveStates()
+  method  public System.Void set_teleportSaveStates(System.Collections.Generic.Dictionary`2<System.String,SaveState> value)
+  method  private System.Void updateConfig(System.String level)
+  method  public System.String FixedUpdate(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String onGUI(System.Single deltaTime, UnityEngine.GameObject player)
+
+=== MapImpossible : System.Object ===
+  implements: Map
+  field   private System.String <name>k__BackingField
+  field   private System.String <version>k__BackingField
+  field   private System.String <author>k__BackingField
+  field   private System.String <web>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splits>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splitsSideways>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,SaveState> <teleportSaveStates>k__BackingField
+  prop    System.String name { get; }
+  prop    System.String version { get; }
+  prop    System.String author { get; }
+  prop    System.String web { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splits { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splitsSideways { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,SaveState> teleportSaveStates { get; set; }
+  method  public System.Boolean Load()
+  method  public System.Void .ctor()
+  method  public System.Boolean UnLoad()
+  method  public System.String get_name()
+  method  public System.String get_version()
+  method  public System.String get_author()
+  method  public System.String get_web()
+  method  public System.String Update(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splits()
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splitsSideways()
+  method  public System.Collections.Generic.Dictionary`2<System.String,SaveState> get_teleportSaveStates()
+  method  public System.Void set_teleportSaveStates(System.Collections.Generic.Dictionary`2<System.String,SaveState> value)
+  method  private System.Void updateConfig(System.String level)
+  method  public System.String FixedUpdate(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String onGUI(System.Single deltaTime, UnityEngine.GameObject player)
+
+=== MapLevelSplits : System.Object ===
+  implements: Map
+  field   private System.String <name>k__BackingField
+  field   private System.String <version>k__BackingField
+  field   private System.String <author>k__BackingField
+  field   private System.String <web>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splits>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splitsSideways>k__BackingField
+  field   private UnityEngine.AssetBundle <scene>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,SaveState> <teleportSaveStates>k__BackingField
+  prop    System.String name { get; set; }
+  prop    System.String version { get; }
+  prop    System.String author { get; set; }
+  prop    System.String web { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splits { get; set; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splitsSideways { get; }
+  prop    UnityEngine.AssetBundle scene { get; set; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,SaveState> teleportSaveStates { get; set; }
+  method  public System.Boolean Load()
+  method  public System.Void .ctor()
+  method  public System.Boolean UnLoad()
+  method  public System.String get_name()
+  method  public System.Void set_name(System.String value)
+  method  public System.String get_version()
+  method  public System.String get_author()
+  method  public System.Void set_author(System.String value)
+  method  public System.String get_web()
+  method  public System.String Update(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String FixedUpdate(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String onGUI(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splits()
+  method  public System.Void set_splits(System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> value)
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splitsSideways()
+  method  public UnityEngine.AssetBundle get_scene()
+  method  public System.Void set_scene(UnityEngine.AssetBundle value)
+  method  public System.Collections.Generic.Dictionary`2<System.String,SaveState> get_teleportSaveStates()
+  method  public System.Void set_teleportSaveStates(System.Collections.Generic.Dictionary`2<System.String,SaveState> value)
+  method  private System.Void updateConfig(System.String level)
+
+=== MapLevelSplits/SplitsData : System.Object ===
+  field   private System.Collections.Generic.Dictionary`2<System.String,System.Single[]> <Splits>k__BackingField
+  prop    System.Collections.Generic.Dictionary`2<System.String,System.Single[]> Splits { get; set; }
+  method  public System.Collections.Generic.Dictionary`2<System.String,System.Single[]> get_Splits()
+  method  public System.Void set_Splits(System.Collections.Generic.Dictionary`2<System.String,System.Single[]> value)
+  method  public System.Void .ctor()
+
+=== MapThumbs : System.Object ===
+  implements: Map
+  field   private System.String <name>k__BackingField
+  field   private System.String <version>k__BackingField
+  field   private System.String <author>k__BackingField
+  field   private System.String <web>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splits>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splitsSideways>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,SaveState> <teleportSaveStates>k__BackingField
+  prop    System.String name { get; }
+  prop    System.String version { get; }
+  prop    System.String author { get; }
+  prop    System.String web { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splits { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splitsSideways { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,SaveState> teleportSaveStates { get; set; }
+  method  public System.Boolean Load()
+  method  public System.Void .ctor()
+  method  public System.Boolean UnLoad()
+  method  public System.String get_name()
+  method  public System.String get_version()
+  method  public System.String get_author()
+  method  public System.String get_web()
+  method  public System.String Update(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splits()
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splitsSideways()
+  method  public System.Collections.Generic.Dictionary`2<System.String,SaveState> get_teleportSaveStates()
+  method  public System.Void set_teleportSaveStates(System.Collections.Generic.Dictionary`2<System.String,SaveState> value)
+  method  private System.Void updateConfig(System.String level)
+  method  public System.String FixedUpdate(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String onGUI(System.Single deltaTime, UnityEngine.GameObject player)
+
+=== MapTools : System.Object ===
+  method  public static System.Boolean createArrow(UnityEngine.Vector3 pos, System.Single angle, System.Boolean colliders)
+  method  public static System.Boolean duplicateChilds(UnityEngine.GameObject child, UnityEngine.Vector3 diff)
+  method  public static System.Boolean newThumb(UnityEngine.Vector3 old)
+  method  public static System.Void CreateBox(System.String name, UnityEngine.Rect rect)
+
+=== MapTools/MapConfig : System.Object ===
+  field   private System.Collections.Generic.Dictionary`2<System.String,System.Single[]> <Splits>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,MapTools/TeleportSaveState> <SaveStates>k__BackingField
+  prop    System.Collections.Generic.Dictionary`2<System.String,System.Single[]> Splits { get; set; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,MapTools/TeleportSaveState> SaveStates { get; set; }
+  method  public System.Collections.Generic.Dictionary`2<System.String,System.Single[]> get_Splits()
+  method  public System.Void set_Splits(System.Collections.Generic.Dictionary`2<System.String,System.Single[]> value)
+  method  public System.Collections.Generic.Dictionary`2<System.String,MapTools/TeleportSaveState> get_SaveStates()
+  method  public System.Void set_SaveStates(System.Collections.Generic.Dictionary`2<System.String,MapTools/TeleportSaveState> value)
+  method  public System.Void .ctor()
+
+=== MapTools/TeleportSaveState : System.Object ===
+  field   private System.Single _hingePos
+  field   private System.Single _sliderPos
+  field   private System.Single[] _rbAngles
+  field   private System.Single[] _playerPos
+  field   private System.Single[] _playerRot
+  field   private System.Single[][] _rbPositions
+  field   private System.Single[] _camPos
+  field   private System.Single _hingeVel
+  field   private System.Single _sliderVel
+  field   private System.Single[][] _rbLinearVelocities
+  field   private System.Single[] _rbAngularVelocities
+  prop    System.Single hingePos { get; set; }
+  prop    System.Single sliderPos { get; set; }
+  prop    System.Single[] rbAngles { get; set; }
+  prop    System.Single[] playerPos { get; set; }
+  prop    System.Single[] playerRot { get; set; }
+  prop    System.Single[][] rbPositions { get; set; }
+  prop    System.Single[] camPos { get; set; }
+  prop    System.Single hingeVel { get; set; }
+  prop    System.Single sliderVel { get; set; }
+  prop    System.Single[][] rbLinearVelocities { get; set; }
+  prop    System.Single[] rbAngularVelocities { get; set; }
+  method  public System.Single get_hingePos()
+  method  public System.Void set_hingePos(System.Single value)
+  method  public System.Single get_sliderPos()
+  method  public System.Void set_sliderPos(System.Single value)
+  method  public System.Single[] get_rbAngles()
+  method  public System.Void set_rbAngles(System.Single[] value)
+  method  public System.Single[] get_playerPos()
+  method  public System.Void set_playerPos(System.Single[] value)
+  method  public System.Single[] get_playerRot()
+  method  public System.Void set_playerRot(System.Single[] value)
+  method  public System.Single[][] get_rbPositions()
+  method  public System.Void set_rbPositions(System.Single[][] value)
+  method  public System.Single[] get_camPos()
+  method  public System.Void set_camPos(System.Single[] value)
+  method  public System.Void .ctor()
+  method  public System.Single get_hingeVel()
+  method  public System.Void set_hingeVel(System.Single value)
+  method  public System.Single get_sliderVel()
+  method  public System.Void set_sliderVel(System.Single value)
+  method  public System.Single[][] get_rbLinearVelocities()
+  method  public System.Void set_rbLinearVelocities(System.Single[][] value)
+  method  public System.Single[] get_rbAngularVelocities()
+  method  public System.Void set_rbAngularVelocities(System.Single[] value)
+
+=== MapXmas : System.Object ===
+  implements: Map
+  field   private System.String <name>k__BackingField
+  field   private System.String <version>k__BackingField
+  field   private System.String <author>k__BackingField
+  field   private System.String <web>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splits>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splitsSideways>k__BackingField
+  field   private SaveState[] <teleportSaves>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,SaveState> <teleportSaveStates>k__BackingField
+  field   private UnityEngine.GameObject present
+  field   private System.Single presentSpeed
+  field   private System.Single presentTimer
+  prop    System.String name { get; }
+  prop    System.String version { get; }
+  prop    System.String author { get; }
+  prop    System.String web { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splits { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splitsSideways { get; }
+  prop    SaveState[] teleportSaves { get; set; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,SaveState> teleportSaveStates { get; set; }
+  method  public System.Boolean Load()
+  method  public System.Void .ctor()
+  method  public System.Boolean UnLoad()
+  method  public System.String get_name()
+  method  public System.String get_version()
+  method  public System.String get_author()
+  method  public System.String get_web()
+  method  public System.String Update(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splits()
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splitsSideways()
+  method  public SaveState[] get_teleportSaves()
+  method  public System.Void set_teleportSaves(SaveState[] value)
+  method  public System.Collections.Generic.Dictionary`2<System.String,SaveState> get_teleportSaveStates()
+  method  public System.Void set_teleportSaveStates(System.Collections.Generic.Dictionary`2<System.String,SaveState> value)
+  method  private System.Void updateConfig(System.String level)
+  method  public System.String FixedUpdate(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String onGUI(System.Single deltaTime, UnityEngine.GameObject player)
+
+=== MapYeetLand : System.Object ===
+  implements: Map
+  field   private System.String <name>k__BackingField
+  field   private System.String <version>k__BackingField
+  field   private System.String <author>k__BackingField
+  field   private System.String <web>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splits>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> <splitsSideways>k__BackingField
+  field   private SaveState[] <teleportSaves>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,SaveState> <teleportSaveStates>k__BackingField
+  field   public System.Boolean chairded
+  field   public System.Single lastDelete
+  field   public UnityEngine.GameObject chair
+  field   public System.Boolean bedded
+  field   public UnityEngine.GameObject bed
+  field   public UnityEngine.GameObject bin
+  field   public UnityEngine.GameObject rock069
+  field   public System.Boolean rock069ded
+  field   public UnityEngine.GameObject rock3
+  field   public System.Boolean rock3ded
+  field   private System.Boolean cubeDeleted
+  field   private System.Boolean quadDeleted
+  field   public System.Boolean armchairDeleted
+  field   public System.Boolean houseDeleted
+  prop    System.String name { get; }
+  prop    System.String version { get; }
+  prop    System.String author { get; }
+  prop    System.String web { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splits { get; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> splitsSideways { get; }
+  prop    SaveState[] teleportSaves { get; set; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,SaveState> teleportSaveStates { get; set; }
+  method  public System.Boolean Load()
+  method  public System.Void .ctor()
+  method  public System.Boolean UnLoad()
+  method  public System.String get_name()
+  method  public System.String get_version()
+  method  public System.String get_author()
+  method  public System.String get_web()
+  method  public System.String Update(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splits()
+  method  public System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Rect> get_splitsSideways()
+  method  public SaveState[] get_teleportSaves()
+  method  public System.Void set_teleportSaves(SaveState[] value)
+  method  public System.Collections.Generic.Dictionary`2<System.String,SaveState> get_teleportSaveStates()
+  method  public System.Void set_teleportSaveStates(System.Collections.Generic.Dictionary`2<System.String,SaveState> value)
+  method  private System.Void updateConfig(System.String level)
+  method  public System.String FixedUpdate(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String onGUI(System.Single deltaTime, UnityEngine.GameObject player)
+
+=== MipmapBias : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.Texture[] textures
+  field   private System.Single bias
+  method  private System.Void Start()
+  method  public System.Void .ctor()
+
+=== ModForMapMaKersFeatures : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.Transform playerTransform
+  field   public UnityEngine.Rigidbody2D rb
+  field   public System.Single flightTimer
+  field   private UnityEngine.Camera cam
+  field   private System.Single camdis
+  field   private System.Single backupcamdis
+  field   private System.Boolean hasmiddleclick
+  field   private System.Boolean destroy
+  field   private System.Boolean sss
+  field   private System.Int32 maxtime
+  field   private System.Single speed
+  method  public System.Void Start()
+  method  public System.Void FixedUpdate()
+  method  private System.Void ClearSpeed()
+  method  private System.Void RestoreGravity()
+  method  public System.Void Update()
+  method  public System.Void .ctor()
+
+=== ModForMapMakerStickyHammer : UnityEngine.MonoBehaviour ===
+  field   private UnityEngine.HingeJoint2D joint
+  field   private System.Boolean connected
+  field   private System.Boolean canstick
+  field   private UnityEngine.Collision2D thelastrb
+  field   private static ModForMapMakerStickyHammer <Instance>k__BackingField
+  prop    ModForMapMakerStickyHammer Instance { get; set; }
+  method  private System.Void Start()
+  method  private System.Void OnCollisionEnter2D(UnityEngine.Collision2D collision)
+  method  private System.Void StickToBody(UnityEngine.Rigidbody2D connected)
+  method  public System.Void DisableJoint()
+  method  public System.Void Update()
+  method  private System.Void OnCollisionExit2D(UnityEngine.Collision2D other)
+  method  public System.Void .ctor()
+  method  public static ModForMapMakerStickyHammer get_Instance()
+  method  public static System.Void set_Instance(ModForMapMakerStickyHammer value)
+
+=== ModForMapMakers : System.Object ===
+  implements: Mod
+  field   private System.String <name>k__BackingField
+  field   private System.String <version>k__BackingField
+  field   private System.String <author>k__BackingField
+  field   private System.String <web>k__BackingField
+  field   private System.Boolean <enableSplits>k__BackingField
+  field   private System.Int32 <option>k__BackingField
+  field   private System.Collections.Generic.List`1<System.String> <options>k__BackingField
+  field   private System.String <optionsTitle>k__BackingField
+  field   private static System.Boolean <isEnabled>k__BackingField
+  field   public static System.Single Maxspeed
+  field   public static System.Boolean DoStickyHammer
+  prop    System.String name { get; }
+  prop    System.String version { get; }
+  prop    System.String author { get; }
+  prop    System.String web { get; }
+  prop    System.Boolean enableSplits { get; set; }
+  prop    System.Int32 option { get; set; }
+  prop    System.Collections.Generic.List`1<System.String> options { get; }
+  prop    System.Boolean enabled { get; set; }
+  prop    System.String optionsTitle { get; set; }
+  prop    System.Boolean isEnabled { get; set; }
+  method  public System.Boolean Load()
+  method  public System.Void .ctor()
+  method  public System.Boolean UnLoad()
+  method  public System.String Update(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String FixedUpdate(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String onGUI(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String get_name()
+  method  public System.String get_version()
+  method  public System.String get_author()
+  method  public System.String get_web()
+  method  public System.Boolean get_enableSplits()
+  method  public System.Void set_enableSplits(System.Boolean value)
+  method  public System.Int32 get_option()
+  method  public System.Void set_option(System.Int32 value)
+  method  public System.Collections.Generic.List`1<System.String> get_options()
+  method  public System.Boolean get_enabled()
+  method  public System.Void set_enabled(System.Boolean value)
+  method  public System.String get_optionsTitle()
+  method  public System.Void set_optionsTitle(System.String value)
+  method  public static System.Boolean get_isEnabled()
+  method  public static System.Void set_isEnabled(System.Boolean value)
+  method  private static System.Void .cctor()
+
+=== Rewired.Demos.ControlRemappingDemo1 : UnityEngine.MonoBehaviour ===
+  field   private static System.Single defaultModalWidth
+  field   private static System.Single defaultModalHeight
+  field   private static System.Single assignmentTimeout
+  field   private Rewired.Demos.ControlRemappingDemo1/DialogHelper dialog
+  field   private Rewired.InputMapper inputMapper
+  field   private Rewired.InputMapper/ConflictFoundEventData conflictFoundEventData
+  field   private System.Boolean guiState
+  field   private System.Boolean busy
+  field   private System.Boolean pageGUIState
+  field   private Rewired.Player selectedPlayer
+  field   private System.Int32 selectedMapCategoryId
+  field   private Rewired.Demos.ControlRemappingDemo1/ControllerSelection selectedController
+  field   private Rewired.ControllerMap selectedMap
+  field   private System.Boolean showMenu
+  field   private System.Boolean startListening
+  field   private UnityEngine.Vector2 actionScrollPos
+  field   private UnityEngine.Vector2 calibrateScrollPos
+  field   private System.Collections.Generic.Queue`1<Rewired.Demos.ControlRemappingDemo1/QueueEntry> actionQueue
+  field   private System.Boolean setupFinished
+  field   private System.Boolean initialized
+  field   private System.Boolean isCompiling
+  field   private UnityEngine.GUIStyle style_wordWrap
+  field   private UnityEngine.GUIStyle style_centeredBox
+  method  private System.Void Awake()
+  method  private System.Void OnEnable()
+  method  private System.Void OnDisable()
+  method  private System.Void Initialize()
+  method  private System.Void Setup()
+  method  private System.Void Subscribe()
+  method  private System.Void Unsubscribe()
+  method  public System.Void OnGUI()
+  method  private System.Void HandleMenuControl()
+  method  private System.Void Close()
+  method  private System.Void Open()
+  method  private System.Void DrawInitialScreen()
+  method  private System.Void DrawPage()
+  method  private System.Void DrawPlayerSelector()
+  method  private System.Void DrawMouseAssignment()
+  method  private System.Void DrawJoystickSelector()
+  method  private System.Void DrawControllerSelector()
+  method  private System.Void DrawCalibrateButton()
+  method  private System.Void DrawMapCategories()
+  method  private System.Void DrawCategoryActions()
+  method  private System.Void DrawActionAssignmentButton(System.Int32 playerId, Rewired.InputAction action, Rewired.AxisRange actionRange, Rewired.Demos.ControlRemappingDemo1/ControllerSelection controller, Rewired.ControllerMap controllerMap, Rewired.ActionElementMap elementMap)
+  method  private System.Void DrawInvertButton(System.Int32 playerId, Rewired.InputAction action, Rewired.Pole actionAxisContribution, Rewired.Demos.ControlRemappingDemo1/ControllerSelection controller, Rewired.ControllerMap controllerMap, Rewired.ActionElementMap elementMap)
+  method  private System.Void DrawAddActionMapButton(System.Int32 playerId, Rewired.InputAction action, Rewired.AxisRange actionRange, Rewired.Demos.ControlRemappingDemo1/ControllerSelection controller, Rewired.ControllerMap controllerMap)
+  method  private System.Void ShowDialog()
+  method  private System.Void DrawModalWindow(System.String title, System.String message)
+  method  private System.Void DrawModalWindow_OkayOnly(System.String title, System.String message)
+  method  private System.Void DrawElementAssignmentWindow(System.String title, System.String message)
+  method  private System.Void DrawElementAssignmentProtectedConflictWindow(System.String title, System.String message)
+  method  private System.Void DrawElementAssignmentNormalConflictWindow(System.String title, System.String message)
+  method  private System.Void DrawReassignOrRemoveElementAssignmentWindow(System.String title, System.String message)
+  method  private System.Void DrawFallbackJoystickIdentificationWindow(System.String title, System.String message)
+  method  private System.Void DrawCalibrationWindow(System.String title, System.String message)
+  method  private System.Void DialogResultCallback(System.Int32 queueActionId, Rewired.Demos.ControlRemappingDemo1/UserResponse response)
+  method  private UnityEngine.Rect GetScreenCenteredRect(System.Single width, System.Single height)
+  method  private System.Void EnqueueAction(Rewired.Demos.ControlRemappingDemo1/QueueEntry entry)
+  method  private System.Void ProcessQueue()
+  method  private System.Boolean ProcessJoystickAssignmentChange(Rewired.Demos.ControlRemappingDemo1/JoystickAssignmentChange entry)
+  method  private System.Boolean ProcessElementAssignmentChange(Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChange entry)
+  method  private System.Boolean ProcessRemoveOrReassignElementAssignment(Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChange entry)
+  method  private System.Boolean ProcessRemoveElementAssignment(Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChange entry)
+  method  private System.Boolean ProcessAddOrReplaceElementAssignment(Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChange entry)
+  method  private System.Boolean ProcessElementAssignmentConflictCheck(Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChange entry)
+  method  private System.Boolean ProcessFallbackJoystickIdentification(Rewired.Demos.ControlRemappingDemo1/FallbackJoystickIdentification entry)
+  method  private System.Boolean ProcessCalibration(Rewired.Demos.ControlRemappingDemo1/Calibration entry)
+  method  private System.Void PlayerSelectionChanged()
+  method  private System.Void ControllerSelectionChanged()
+  method  private System.Void ClearControllerSelection()
+  method  private System.Void ClearMapSelection()
+  method  private System.Void ResetAll()
+  method  private System.Void ClearWorkingVars()
+  method  private System.Void SetGUIStateStart()
+  method  private System.Void SetGUIStateEnd()
+  method  private System.Void JoystickConnected(Rewired.ControllerStatusChangedEventArgs args)
+  method  private System.Void JoystickPreDisconnect(Rewired.ControllerStatusChangedEventArgs args)
+  method  private System.Void JoystickDisconnected(Rewired.ControllerStatusChangedEventArgs args)
+  method  private System.Void OnConflictFound(Rewired.InputMapper/ConflictFoundEventData data)
+  method  private System.Void OnStopped(Rewired.InputMapper/StoppedEventData data)
+  method  public System.Void IdentifyAllJoysticks()
+  method  protected/internal System.Void CheckRecompile()
+  method  private System.Void RecompileWindow(System.Int32 windowId)
+  method  public System.Void .ctor()
+
+=== Rewired.Demos.ControlRemappingDemo1/Calibration : Rewired.Demos.ControlRemappingDemo1/QueueEntry ===
+  field   private Rewired.Player <player>k__BackingField
+  field   private Rewired.ControllerType <controllerType>k__BackingField
+  field   private Rewired.Joystick <joystick>k__BackingField
+  field   private Rewired.CalibrationMap <calibrationMap>k__BackingField
+  field   public System.Int32 selectedElementIdentifierId
+  field   public System.Boolean recording
+  prop    Rewired.Player player { get; set; }
+  prop    Rewired.ControllerType controllerType { get; set; }
+  prop    Rewired.Joystick joystick { get; set; }
+  prop    Rewired.CalibrationMap calibrationMap { get; set; }
+  method  public Rewired.Player get_player()
+  method  private System.Void set_player(Rewired.Player value)
+  method  public Rewired.ControllerType get_controllerType()
+  method  private System.Void set_controllerType(Rewired.ControllerType value)
+  method  public Rewired.Joystick get_joystick()
+  method  private System.Void set_joystick(Rewired.Joystick value)
+  method  public Rewired.CalibrationMap get_calibrationMap()
+  method  private System.Void set_calibrationMap(Rewired.CalibrationMap value)
+  method  public System.Void .ctor(Rewired.Player player, Rewired.Joystick joystick, Rewired.CalibrationMap calibrationMap)
+
+=== Rewired.Demos.ControlRemappingDemo1/ControllerSelection : System.Object ===
+  field   private System.Int32 _id
+  field   private System.Int32 _idPrev
+  field   private Rewired.ControllerType _type
+  field   private Rewired.ControllerType _typePrev
+  prop    System.Int32 id { get; set; }
+  prop    Rewired.ControllerType type { get; set; }
+  prop    System.Int32 idPrev { get; }
+  prop    Rewired.ControllerType typePrev { get; }
+  prop    System.Boolean hasSelection { get; }
+  method  public System.Void .ctor()
+  method  public System.Int32 get_id()
+  method  public System.Void set_id(System.Int32 value)
+  method  public Rewired.ControllerType get_type()
+  method  public System.Void set_type(Rewired.ControllerType value)
+  method  public System.Int32 get_idPrev()
+  method  public Rewired.ControllerType get_typePrev()
+  method  public System.Boolean get_hasSelection()
+  method  public System.Void Set(System.Int32 id, Rewired.ControllerType type)
+  method  public System.Void Clear()
+
+=== Rewired.Demos.ControlRemappingDemo1/DialogHelper : System.Object ===
+  field   private static System.Single openBusyDelay
+  field   private static System.Single closeBusyDelay
+  field   private Rewired.Demos.ControlRemappingDemo1/DialogHelper/DialogType _type
+  field   private System.Boolean _enabled
+  field   private System.Single _busyTime
+  field   private System.Boolean _busyTimerRunning
+  field   private System.Action`1<System.Int32> drawWindowDelegate
+  field   private UnityEngine.GUI/WindowFunction drawWindowFunction
+  field   private Rewired.Demos.ControlRemappingDemo1/WindowProperties windowProperties
+  field   private System.Int32 currentActionId
+  field   private System.Action`2<System.Int32,Rewired.Demos.ControlRemappingDemo1/UserResponse> resultCallback
+  prop    System.Single busyTimer { get; }
+  prop    System.Boolean enabled { get; set; }
+  prop    Rewired.Demos.ControlRemappingDemo1/DialogHelper/DialogType type { get; set; }
+  prop    System.Boolean busy { get; }
+  method  private System.Single get_busyTimer()
+  method  public System.Boolean get_enabled()
+  method  public System.Void set_enabled(System.Boolean value)
+  method  public Rewired.Demos.ControlRemappingDemo1/DialogHelper/DialogType get_type()
+  method  public System.Void set_type(Rewired.Demos.ControlRemappingDemo1/DialogHelper/DialogType value)
+  method  public System.Boolean get_busy()
+  method  public System.Void .ctor()
+  method  public System.Void StartModal(System.Int32 queueActionId, Rewired.Demos.ControlRemappingDemo1/DialogHelper/DialogType type, Rewired.Demos.ControlRemappingDemo1/WindowProperties windowProperties, System.Action`2<System.Int32,Rewired.Demos.ControlRemappingDemo1/UserResponse> resultCallback)
+  method  public System.Void StartModal(System.Int32 queueActionId, Rewired.Demos.ControlRemappingDemo1/DialogHelper/DialogType type, Rewired.Demos.ControlRemappingDemo1/WindowProperties windowProperties, System.Action`2<System.Int32,Rewired.Demos.ControlRemappingDemo1/UserResponse> resultCallback, System.Single openBusyDelay)
+  method  public System.Void Update()
+  method  public System.Void Draw()
+  method  public System.Void DrawConfirmButton()
+  method  public System.Void DrawConfirmButton(System.String title)
+  method  public System.Void DrawConfirmButton(Rewired.Demos.ControlRemappingDemo1/UserResponse response)
+  method  public System.Void DrawConfirmButton(Rewired.Demos.ControlRemappingDemo1/UserResponse response, System.String title)
+  method  public System.Void DrawCancelButton()
+  method  public System.Void DrawCancelButton(System.String title)
+  method  public System.Void Confirm()
+  method  public System.Void Confirm(Rewired.Demos.ControlRemappingDemo1/UserResponse response)
+  method  public System.Void Cancel()
+  method  private System.Void DrawWindow(System.Int32 windowId)
+  method  private System.Void UpdateTimers()
+  method  private System.Void StartBusyTimer(System.Single time)
+  method  private System.Void Close()
+  method  private System.Void StateChanged(System.Single delay)
+  method  private System.Void Reset()
+  method  private System.Void ResetTimers()
+  method  public System.Void FullReset()
+
+=== Rewired.Demos.ControlRemappingDemo1/DialogHelper/DialogType : System.Enum ===
+  field   public System.Int32 value__
+  field   public static Rewired.Demos.ControlRemappingDemo1/DialogHelper/DialogType None
+  field   public static Rewired.Demos.ControlRemappingDemo1/DialogHelper/DialogType JoystickConflict
+  field   public static Rewired.Demos.ControlRemappingDemo1/DialogHelper/DialogType ElementConflict
+  field   public static Rewired.Demos.ControlRemappingDemo1/DialogHelper/DialogType KeyConflict
+  field   public static Rewired.Demos.ControlRemappingDemo1/DialogHelper/DialogType DeleteAssignmentConfirmation
+  field   public static Rewired.Demos.ControlRemappingDemo1/DialogHelper/DialogType AssignElement
+
+=== Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChange : Rewired.Demos.ControlRemappingDemo1/QueueEntry ===
+  field   private Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChangeType <changeType>k__BackingField
+  field   private Rewired.InputMapper/Context <context>k__BackingField
+  prop    Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChangeType changeType { get; set; }
+  prop    Rewired.InputMapper/Context context { get; set; }
+  method  public Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChangeType get_changeType()
+  method  public System.Void set_changeType(Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChangeType value)
+  method  public Rewired.InputMapper/Context get_context()
+  method  private System.Void set_context(Rewired.InputMapper/Context value)
+  method  public System.Void .ctor(Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChangeType changeType, Rewired.InputMapper/Context context)
+  method  public System.Void .ctor(Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChange other)
+
+=== Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChangeType : System.Enum ===
+  field   public System.Int32 value__
+  field   public static Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChangeType Add
+  field   public static Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChangeType Replace
+  field   public static Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChangeType Remove
+  field   public static Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChangeType ReassignOrRemove
+  field   public static Rewired.Demos.ControlRemappingDemo1/ElementAssignmentChangeType ConflictCheck
+
+=== Rewired.Demos.ControlRemappingDemo1/FallbackJoystickIdentification : Rewired.Demos.ControlRemappingDemo1/QueueEntry ===
+  field   private System.Int32 <joystickId>k__BackingField
+  field   private System.String <joystickName>k__BackingField
+  prop    System.Int32 joystickId { get; set; }
+  prop    System.String joystickName { get; set; }
+  method  public System.Int32 get_joystickId()
+  method  private System.Void set_joystickId(System.Int32 value)
+  method  public System.String get_joystickName()
+  method  private System.Void set_joystickName(System.String value)
+  method  public System.Void .ctor(System.Int32 joystickId, System.String joystickName)
+
+=== Rewired.Demos.ControlRemappingDemo1/JoystickAssignmentChange : Rewired.Demos.ControlRemappingDemo1/QueueEntry ===
+  field   private System.Int32 <playerId>k__BackingField
+  field   private System.Int32 <joystickId>k__BackingField
+  field   private System.Boolean <assign>k__BackingField
+  prop    System.Int32 playerId { get; set; }
+  prop    System.Int32 joystickId { get; set; }
+  prop    System.Boolean assign { get; set; }
+  method  public System.Int32 get_playerId()
+  method  private System.Void set_playerId(System.Int32 value)
+  method  public System.Int32 get_joystickId()
+  method  private System.Void set_joystickId(System.Int32 value)
+  method  public System.Boolean get_assign()
+  method  private System.Void set_assign(System.Boolean value)
+  method  public System.Void .ctor(System.Int32 newPlayerId, System.Int32 joystickId, System.Boolean assign)
+
+=== Rewired.Demos.ControlRemappingDemo1/QueueActionType : System.Enum ===
+  field   public System.Int32 value__
+  field   public static Rewired.Demos.ControlRemappingDemo1/QueueActionType None
+  field   public static Rewired.Demos.ControlRemappingDemo1/QueueActionType JoystickAssignment
+  field   public static Rewired.Demos.ControlRemappingDemo1/QueueActionType ElementAssignment
+  field   public static Rewired.Demos.ControlRemappingDemo1/QueueActionType FallbackJoystickIdentification
+  field   public static Rewired.Demos.ControlRemappingDemo1/QueueActionType Calibrate
+
+=== Rewired.Demos.ControlRemappingDemo1/QueueEntry : System.Object ===
+  field   private System.Int32 <id>k__BackingField
+  field   private Rewired.Demos.ControlRemappingDemo1/QueueActionType <queueActionType>k__BackingField
+  field   private Rewired.Demos.ControlRemappingDemo1/QueueEntry/State <state>k__BackingField
+  field   private Rewired.Demos.ControlRemappingDemo1/UserResponse <response>k__BackingField
+  field   private static System.Int32 uidCounter
+  prop    System.Int32 id { get; set; }
+  prop    Rewired.Demos.ControlRemappingDemo1/QueueActionType queueActionType { get; set; }
+  prop    Rewired.Demos.ControlRemappingDemo1/QueueEntry/State state { get; set; }
+  prop    Rewired.Demos.ControlRemappingDemo1/UserResponse response { get; set; }
+  prop    System.Int32 nextId { get; }
+  method  public System.Int32 get_id()
+  method  protected/internal System.Void set_id(System.Int32 value)
+  method  public Rewired.Demos.ControlRemappingDemo1/QueueActionType get_queueActionType()
+  method  protected/internal System.Void set_queueActionType(Rewired.Demos.ControlRemappingDemo1/QueueActionType value)
+  method  public Rewired.Demos.ControlRemappingDemo1/QueueEntry/State get_state()
+  method  protected/internal System.Void set_state(Rewired.Demos.ControlRemappingDemo1/QueueEntry/State value)
+  method  public Rewired.Demos.ControlRemappingDemo1/UserResponse get_response()
+  method  protected/internal System.Void set_response(Rewired.Demos.ControlRemappingDemo1/UserResponse value)
+  method  protected/internal static System.Int32 get_nextId()
+  method  public System.Void .ctor(Rewired.Demos.ControlRemappingDemo1/QueueActionType queueActionType)
+  method  public System.Void Confirm(Rewired.Demos.ControlRemappingDemo1/UserResponse response)
+  method  public System.Void Cancel()
+
+=== Rewired.Demos.ControlRemappingDemo1/QueueEntry/State : System.Enum ===
+  field   public System.Int32 value__
+  field   public static Rewired.Demos.ControlRemappingDemo1/QueueEntry/State Waiting
+  field   public static Rewired.Demos.ControlRemappingDemo1/QueueEntry/State Confirmed
+  field   public static Rewired.Demos.ControlRemappingDemo1/QueueEntry/State Canceled
+
+=== Rewired.Demos.ControlRemappingDemo1/UserResponse : System.Enum ===
+  field   public System.Int32 value__
+  field   public static Rewired.Demos.ControlRemappingDemo1/UserResponse Confirm
+  field   public static Rewired.Demos.ControlRemappingDemo1/UserResponse Cancel
+  field   public static Rewired.Demos.ControlRemappingDemo1/UserResponse Custom1
+  field   public static Rewired.Demos.ControlRemappingDemo1/UserResponse Custom2
+
+=== Rewired.Demos.ControlRemappingDemo1/WindowProperties : System.ValueType ===
+  field   public System.Int32 windowId
+  field   public UnityEngine.Rect rect
+  field   public System.Action`2<System.String,System.String> windowDrawDelegate
+  field   public System.String title
+  field   public System.String message
+
+=== Rewired.Demos.PressStartToJoinExample_Assigner/PlayerMap : System.Object ===
+  field   public System.Int32 rewiredPlayerId
+  field   public System.Int32 gamePlayerId
+  method  public System.Void .ctor(System.Int32 rewiredPlayerId, System.Int32 gamePlayerId)
+
+=== Rewired.Demos.SimpleCombinedKeyboardMouseRemapping : UnityEngine.MonoBehaviour ===
+  field   private static System.String category
+  field   private static System.String layout
+  field   private static System.String uiCategory
+  field   private Rewired.InputMapper inputMapper_keyboard
+  field   private Rewired.InputMapper inputMapper_mouse
+  field   public UnityEngine.GameObject buttonPrefab
+  field   public UnityEngine.GameObject textPrefab
+  field   public UnityEngine.RectTransform fieldGroupTransform
+  field   public UnityEngine.RectTransform actionGroupTransform
+  field   public UnityEngine.UI.Text controllerNameUIText
+  field   public UnityEngine.UI.Text statusUIText
+  field   private System.Collections.Generic.List`1<Rewired.Demos.SimpleCombinedKeyboardMouseRemapping/Row> rows
+  field   private Rewired.Demos.SimpleCombinedKeyboardMouseRemapping/TargetMapping _replaceTargetMapping
+  prop    Rewired.Player player { get; }
+  method  private Rewired.Player get_player()
+  method  private System.Void OnEnable()
+  method  private System.Void OnDisable()
+  method  private System.Void RedrawUI()
+  method  private System.Void ClearUI()
+  method  private System.Void InitializeUI()
+  method  private System.Void CreateUIRow(Rewired.InputAction action, Rewired.AxisRange actionRange, System.String label)
+  method  private System.Void OnInputFieldClicked(System.Int32 index, System.Int32 actionElementMapToReplaceId)
+  method  private System.Collections.IEnumerator StartListeningDelayed(System.Int32 index, Rewired.ControllerMap keyboardMap, Rewired.ControllerMap mouseMap, System.Int32 actionElementMapToReplaceId)
+  method  private System.Void OnInputMapped(Rewired.InputMapper/InputMappedEventData data)
+  method  private System.Void OnStopped(Rewired.InputMapper/StoppedEventData data)
+  method  public System.Void .ctor()
+
+=== Rewired.Demos.SimpleCombinedKeyboardMouseRemapping/<>c__DisplayClass17_0 : System.Object ===
+  field   public System.Int32 index
+  field   public System.Int32 actionElementMapId
+  field   public Rewired.Demos.SimpleCombinedKeyboardMouseRemapping <>4__this
+  method  public System.Void .ctor()
+  method  protected/internal System.Void <RedrawUI>b__0()
+
+=== Rewired.Demos.SimpleCombinedKeyboardMouseRemapping/<StartListeningDelayed>d__22 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.Collections.IEnumerator, System.IDisposable
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Rewired.Demos.SimpleCombinedKeyboardMouseRemapping <>4__this
+  field   public System.Int32 index
+  field   public Rewired.ControllerMap keyboardMap
+  field   public System.Int32 actionElementMapToReplaceId
+  field   public Rewired.ControllerMap mouseMap
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Rewired.Demos.SimpleCombinedKeyboardMouseRemapping/Row : System.Object ===
+  field   public Rewired.InputAction action
+  field   public Rewired.AxisRange actionRange
+  field   public UnityEngine.UI.Button button
+  field   public UnityEngine.UI.Text text
+  method  public System.Void .ctor()
+
+=== Rewired.Demos.SimpleCombinedKeyboardMouseRemapping/TargetMapping : System.ValueType ===
+  field   public Rewired.ControllerMap controllerMap
+  field   public System.Int32 actionElementMapId
+
+=== Rewired.Demos.SimpleControlRemapping : UnityEngine.MonoBehaviour ===
+  field   private static System.String category
+  field   private static System.String layout
+  field   private static System.String uiCategory
+  field   private Rewired.InputMapper inputMapper
+  field   public UnityEngine.GameObject buttonPrefab
+  field   public UnityEngine.GameObject textPrefab
+  field   public UnityEngine.RectTransform fieldGroupTransform
+  field   public UnityEngine.RectTransform actionGroupTransform
+  field   public UnityEngine.UI.Text controllerNameUIText
+  field   public UnityEngine.UI.Text statusUIText
+  field   private Rewired.ControllerType selectedControllerType
+  field   private System.Int32 selectedControllerId
+  field   private System.Collections.Generic.List`1<Rewired.Demos.SimpleControlRemapping/Row> rows
+  prop    Rewired.Player player { get; }
+  prop    Rewired.ControllerMap controllerMap { get; }
+  prop    Rewired.Controller controller { get; }
+  method  private Rewired.Player get_player()
+  method  private Rewired.ControllerMap get_controllerMap()
+  method  private Rewired.Controller get_controller()
+  method  private System.Void OnEnable()
+  method  private System.Void OnDisable()
+  method  private System.Void RedrawUI()
+  method  private System.Void ClearUI()
+  method  private System.Void InitializeUI()
+  method  private System.Void CreateUIRow(Rewired.InputAction action, Rewired.AxisRange actionRange, System.String label)
+  method  private System.Void SetSelectedController(Rewired.ControllerType controllerType)
+  method  public System.Void OnControllerSelected(System.Int32 controllerType)
+  method  private System.Void OnInputFieldClicked(System.Int32 index, System.Int32 actionElementMapToReplaceId)
+  method  private System.Collections.IEnumerator StartListeningDelayed(System.Int32 index, System.Int32 actionElementMapToReplaceId)
+  method  private System.Void OnControllerChanged(Rewired.ControllerStatusChangedEventArgs args)
+  method  private System.Void OnInputMapped(Rewired.InputMapper/InputMappedEventData data)
+  method  private System.Void OnStopped(Rewired.InputMapper/StoppedEventData data)
+  method  public System.Void .ctor()
+
+=== Rewired.Demos.SimpleControlRemapping/<>c__DisplayClass21_0 : System.Object ===
+  field   public System.Int32 index
+  field   public System.Int32 actionElementMapId
+  field   public Rewired.Demos.SimpleControlRemapping <>4__this
+  method  public System.Void .ctor()
+  method  protected/internal System.Void <RedrawUI>b__0()
+
+=== Rewired.Demos.SimpleControlRemapping/<StartListeningDelayed>d__28 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.Collections.IEnumerator, System.IDisposable
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Rewired.Demos.SimpleControlRemapping <>4__this
+  field   public System.Int32 index
+  field   public System.Int32 actionElementMapToReplaceId
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Rewired.Demos.SimpleControlRemapping/Row : System.Object ===
+  field   public Rewired.InputAction action
+  field   public Rewired.AxisRange actionRange
+  field   public UnityEngine.UI.Button button
+  field   public UnityEngine.UI.Text text
+  method  public System.Void .ctor()
+

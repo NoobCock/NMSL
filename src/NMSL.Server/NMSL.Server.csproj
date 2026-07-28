@@ -1,0 +1,84 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>NMSL.Server</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BinariesComponent>Server</BinariesComponent>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NMSL.Server.Core\NMSL.Server.Core.csproj" />
+  </ItemGroup>
+  <!--
+    Stage plugin DLLs under $(TargetDir)Mod\ so the server can bootstrap a
+    downloadable package on startup (clients never ship the mod).
+
+    Runs BEFORE CopyToBinaries so Binaries\Server\Mod is included in the mirror.
+    Always rebuilds NMSL.Mod for this Configuration first so Server\Mod is not stale.
+  -->
+  <Target Name="StageModPayload" AfterTargets="Build" BeforeTargets="CopyToBinaries">
+    <PropertyGroup>
+      <_ModProject>$(MSBuildThisFileDirectory)..\NMSL.Mod\NMSL.Mod.csproj</_ModProject>
+      <_ModOutDir>$(MSBuildThisFileDirectory)..\NMSL.Mod\bin\$(Configuration)\net472\</_ModOutDir>
+      <_SharedGameDll>$(MSBuildThisFileDirectory)..\NMSL.Shared.Game\bin\$(Configuration)\netstandard2.0\NMSL.Shared.Game.dll</_SharedGameDll>
+      <_PluginCs>$(MSBuildThisFileDirectory)..\NMSL.Mod\NmslPlugin.cs</_PluginCs>
+      <_ModVersion>0.9.1</_ModVersion>
+    </PropertyGroup>
+
+    <!-- Keep the inject payload in lockstep with this server build. -->
+    <MSBuild Projects="$(_ModProject)"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);BuildingInsideVisualStudio=$(BuildingInsideVisualStudio)"
+             Condition="Exists('$(_ModProject)')" />
+
+    <PropertyGroup>
+      <_ModSrc Condition="Exists('$(_ModOutDir)NMSL.Mod.dll')">$(_ModOutDir.TrimEnd('\'))</_ModSrc>
+      <_ModSrc Condition="'$(_ModSrc)' == '' And Exists('$(MSBuildThisFileDirectory)..\..\Binaries\Mod\NMSL.Mod.dll')">$(MSBuildThisFileDirectory)..\..\Binaries\Mod</_ModSrc>
+    </PropertyGroup>
+
+    <!-- Parse PluginVersion = "x.y.z" from NmslPlugin.cs when present. -->
+    <PropertyGroup Condition="Exists('$(_PluginCs)')">
+      <_ParsedVer>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(_PluginCs)')), 'PluginVersion\s*=\s*&quot;([^&quot;]+)&quot;').Groups[1].Value)</_ParsedVer>
+      <_ModVersion Condition="'$(_ParsedVer)' != ''">$(_ParsedVer)</_ModVersion>
+    </PropertyGroup>
+
+    <ItemGroup Condition="'$(_ModSrc)' != ''">
+      <_ModFiles Include="$(_ModSrc)\NMSL.Mod.dll" Condition="Exists('$(_ModSrc)\NMSL.Mod.dll')" />
+      <_ModFiles Include="$(_ModSrc)\NMSL.Shared.Game.dll" Condition="Exists('$(_ModSrc)\NMSL.Shared.Game.dll')" />
+      <_ModFiles Include="$(_SharedGameDll)" Condition="!Exists('$(_ModSrc)\NMSL.Shared.Game.dll') And Exists('$(_SharedGameDll)')" />
+    </ItemGroup>
+
+    <Error Condition="'$(_ModSrc)' == '' Or !Exists('$(_ModSrc)\NMSL.Mod.dll')"
+           Text="StageModPayload: NMSL.Mod.dll not found (looked under $(_ModOutDir) and Binaries\Mod). Build the Mod project first or set GameDir." />
+
+    <MakeDir Directories="$(TargetDir)Mod" />
+    <Copy SourceFiles="@(_ModFiles)" DestinationFolder="$(TargetDir)Mod" SkipUnchangedFiles="false" />
+    <WriteLinesToFile File="$(TargetDir)Mod\version.txt"
+                      Lines="$(_ModVersion)"
+                      Overwrite="true" />
+    <Message Importance="high"
+             Text="Staged mod payload v$(_ModVersion) for server bootstrap: $(TargetDir)Mod (@(_ModFiles->'%(Filename)%(Extension)', ', '))" />
+
+    <!-- Client self-update package: copy from Binaries\Server\Client or Binaries\Client when present. -->
+    <PropertyGroup>
+      <_ClientSrc Condition="Exists('$(MSBuildThisFileDirectory)..\..\Binaries\Server\Client\NMSL.Client.exe')">$(MSBuildThisFileDirectory)..\..\Binaries\Server\Client</_ClientSrc>
+      <_ClientSrc Condition="'$(_ClientSrc)' == '' And Exists('$(MSBuildThisFileDirectory)..\..\Binaries\Client\NMSL.Client.exe')">$(MSBuildThisFileDirectory)..\..\Binaries\Client</_ClientSrc>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(_ClientSrc)' != ''">
+      <_ClientFiles Include="$(_ClientSrc)\**\*.*"
+                    Exclude="$(_ClientSrc)\pending-client-update\**;$(_ClientSrc)\*.partial;$(_ClientSrc)\pending-update.txt" />
+    </ItemGroup>
+    <MakeDir Directories="$(TargetDir)Client" Condition="'@(_ClientFiles)' != ''" />
+    <Copy SourceFiles="@(_ClientFiles)"
+          DestinationFiles="@(_ClientFiles->'$(TargetDir)Client\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="false"
+          Condition="'@(_ClientFiles)' != ''" />
+    <Message Importance="high"
+             Text="Staged client payload for server bootstrap: $(TargetDir)Client"
+             Condition="'@(_ClientFiles)' != ''" />
+    <Message Importance="high"
+             Text="No client payload staged (build NMSL.Client first for Server\Client bootstrap)."
+             Condition="'@(_ClientFiles)' == ''" />
+  </Target>
+</Project>

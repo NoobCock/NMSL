@@ -1,0 +1,89 @@
+﻿=== PlayerControl : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.HingeJoint2D hj
+  field   public UnityEngine.SliderJoint2D sj
+  field   public UnityEngine.Transform tip
+  field   private UnityEngine.Vector2 mw
+  field   private UnityEngine.JointMotor2D motor
+  field   private UnityEngine.JointMotor2D slider
+  field   public System.Single deadzone
+  field   public UnityEngine.Transform fakeCursor
+  field   public UnityEngine.Transform potMesh
+  field   private UnityEngine.Rigidbody2D fakeCursorRB
+  field   private UnityEngine.Vector2 mouseInput
+  field   private System.Single mouseVelocityAverage
+  field   private System.Single oldAngle
+  field   private System.Single mouseSensitivity
+  field   private System.Single posEpsilon
+  field   private System.Single angleEpsilon
+  field   private System.Single pauseInputTimer
+  field   private System.Boolean mouseSnap
+  field   public System.Boolean trackpad
+  field   public UnityEngine.AnimationCurve trackpadCurve
+  field   public UnityEngine.AnimationCurve mouseCurve
+  field   public UnityEngine.AnimationCurve stickCurve
+  field   private System.Boolean input_enabled
+  field   public System.Boolean loadedFromSave
+  field   public System.Boolean loadFinished
+  field   private UnityEngine.Vector3 oldHammerPos
+  field   private System.Single[] stuckBuffer
+  field   private UnityEngine.PolygonCollider2D hammerCollider
+  field   private HammerCollisions hammerCollisions
+  field   private System.Collections.Generic.List`1<UnityEngine.Collider2D> ghostedCols
+  field   private System.Single stuckTimer
+  field   private Rewired.Player player
+  field   private PoseControl pose
+  field   private UnityEngine.ReflectionProbe probe
+  field   private UnityEngine.Vector2 oldMouse
+  field   private System.Single mobileScreenDPIAdjust
+  field   private System.Boolean skipfirstMoveInput
+  field   private System.Int32 inputsToSkip
+  field   private System.Boolean menuPause
+  field   private System.Single <cursorRange>k__BackingField
+  field   private System.Int32 numWins
+  field   private System.Boolean toggleE
+  prop    System.Single cursorRange { get; set; }
+  method  private System.Void Awake()
+  method  private System.Void Start()
+  method  private System.Void OnApplicationFocus(System.Boolean focus)
+  method  private System.Collections.IEnumerator LockCursor()
+  method  private System.Void GhostHammer(UnityEngine.PolygonCollider2D otherCol)
+  method  public System.Void SetSensitivity(System.Single newSensitivity)
+  method  public System.Void PauseInput(System.Single timeToPause)
+  method  public System.Void StopAnimator()
+  method  public System.Void StartAnimator()
+  method  public System.Void PlayOpeningAnimation()
+  method  public System.Void HammerReturn()
+  method  public System.Void Pause()
+  method  public System.Void UnPause()
+  method  private System.Void Update()
+  method  private System.Void FixedUpdate()
+  method  public System.Void .ctor()
+  method  public System.Single get_cursorRange()
+  method  public System.Void set_cursorRange(System.Single value)
+
+=== PlayerControl/<LockCursor>d__3 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== PlayerControl/<LockCursor>d__3__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+

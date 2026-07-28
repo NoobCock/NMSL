@@ -1,0 +1,209 @@
+﻿=== Fade : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.Color _Color
+  field   private UnityEngine.Shader _FadeShader
+  field   public UnityEngine.Material _FadeMaterial
+  prop    UnityEngine.Material FadeMaterial { get; }
+  method  public UnityEngine.Material get_FadeMaterial()
+  method  private System.Void OnEnable()
+  method  private System.Void OnRenderImage(UnityEngine.RenderTexture source, UnityEngine.RenderTexture destination)
+  method  private System.Void OnDisable()
+  method  public System.Void .ctor()
+
+=== GOILevelImporter.Menu.LevelTransitionScreen/<FadeInTransition>d__26 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public GOILevelImporter.Menu.LevelTransitionScreen <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== GOILevelImporter.Menu.LevelTransitionScreen/<FadeOutTransition>d__25 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public GOILevelImporter.Menu.LevelTransitionScreen <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== GravityControl/<FadeUpStarNest>d__5 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public GravityControl <>4__this
+  field   private System.Single <step>5__2
+  field   private System.Single <f>5__3
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<FadeInHumble>d__19 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<FadeInHumble>d__19__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<FadeInTitle>d__16 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<FadeInTitle>d__16__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<FadeOutAnd>d__13 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   public System.String cbName
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Loader/<FadeOutAnd>d__13__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Loader <>4__this
+  field   public System.String cbName
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== RewardLogic/<FadeUp>d__1 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public RewardLogic <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== RewardLogic/<FadeUp>d__1__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public RewardLogic <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Scroller/<FadeOut>d__2 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Scroller <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== Scroller/<FadeOut>d__2__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public Scroller <>4__this
+  field   private System.Single <f>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+

@@ -1,0 +1,26 @@
+<Project>
+  <!--
+    Deployment mirror: every build of a project that declares <BinariesComponent>
+    copies its full output into <repo>\Binaries\<Component>, so the current bits
+    of Server / Client / Mod are always in one grab-and-go folder.
+    (scripts\package.ps1 still produces the versioned Release dist zip.)
+  -->
+  <PropertyGroup>
+    <BinariesDir>$(MSBuildThisFileDirectory)Binaries</BinariesDir>
+  </PropertyGroup>
+  <!--
+    Mirror after Build. Server.StageModPayload uses BeforeTargets="CopyToBinaries"
+    so $(TargetDir)Mod is populated before this mirror runs.
+  -->
+  <Target Name="CopyToBinaries" AfterTargets="Build" Condition="'$(BinariesComponent)' != ''">
+    <ItemGroup>
+      <!-- Windows-only deployment: skip the other OS/arch native runtime trees. -->
+      <BinariesFiles Include="$(TargetDir)**\*.*"
+                     Exclude="$(TargetDir)runtimes\linux*\**;$(TargetDir)runtimes\osx*\**;$(TargetDir)runtimes\maccatalyst*\**;$(TargetDir)runtimes\browser-wasm\**" />
+    </ItemGroup>
+    <Copy SourceFiles="@(BinariesFiles)"
+          DestinationFiles="@(BinariesFiles->'$(BinariesDir)\$(BinariesComponent)\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Mirrored $(MSBuildProjectName) to $(BinariesDir)\$(BinariesComponent)" />
+  </Target>
+</Project>

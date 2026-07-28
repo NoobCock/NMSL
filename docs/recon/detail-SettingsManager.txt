@@ -1,0 +1,295 @@
+=== SettingsManager : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.GameObject menu
+  field   public TMPro.TMP_Dropdown resolutionDropdown
+  field   private System.Int32 currentResolutionIndex
+  field   public TMPro.TextMeshProUGUI currentQualityText
+  field   public UnityEngine.UI.Button currentQualityButton
+  field   public UnityEngine.UI.Button currentQualityIncrementButton
+  field   public UnityEngine.UI.Button currentQualityDecrementButton
+  field   public UnityEngine.UI.Toggle cursorToggle
+  field   public UnityEngine.UI.Toggle trackpadToggle
+  field   public UnityEngine.UI.Toggle subtitleToggle
+  field   public UnityEngine.UI.Toggle fullscreenToggle
+  field   public UnityEngine.UI.Toggle motionBlurToggle
+  field   public UnityEngine.UI.Toggle vsyncToggle
+  field   public UnityEngine.UI.Button applyResolutionButton
+  field   public UnityEngine.UI.Slider mouseSensitivitySlider
+  field   public UnityEngine.UI.Slider SFXVolumeSlider
+  field   public UnityEngine.UI.Slider MusicVolumeSlider
+  field   public UnityEngine.UI.Slider VOVolumeSlider
+  field   public UnityEngine.GameObject player
+  field   public UnityEngine.GameObject cursor
+  field   public UnityEngine.GameObject narrator
+  field   public RestartOnContact underwaterDetector
+  field   public UnityEngine.GameObject menuMobile
+  field   public UnityEngine.UI.Toggle subtitleToggleMobile
+  field   public UnityEngine.UI.Slider mouseSensitivitySliderMobile
+  field   public UnityEngine.UI.Slider SFXVolumeSliderMobile
+  field   public UnityEngine.UI.Slider MusicVolumeSliderMobile
+  field   public UnityEngine.UI.Slider VOVolumeSliderMobile
+  field   public UnityEngine.Audio.AudioMixer mixer
+  field   private System.Single mouseSensitivity
+  field   public LetterboxCamera.ForceCameraRatio ratioFitter
+  field   public UnityEngine.Rendering.PostProcessing.PostProcessProfile bgProfile
+  field   public UnityEngine.Rendering.PostProcessing.PostProcessProfile bgProfile_low
+  field   public UnityEngine.Rendering.PostProcessing.PostProcessProfile fgProfile
+  field   public UnityEngine.Rendering.PostProcessing.PostProcessProfile fgProfile_low
+  field   public UnityEngine.Rendering.PostProcessing.PostProcessProfile fgProfile_lowest
+  field   public UnityEngine.Camera fgCam
+  field   public UnityEngine.Camera bgCam
+  field   public System.Boolean canMenu
+  field   private UnityEngine.Resolution currentRes
+  field   private UnityEngine.Resolution newRes
+  field   private System.Int32 currentLanguageNum
+  field   public UnityEngine.UI.Toggle[] languageToggles
+  field   public UnityEngine.Material potMat
+  field   private System.String[] qualityNames
+  field   private static System.Double bodyMultiplier
+  field   private static System.Double hammerMultiplier
+  field   private UnityEngine.GUIStyle _sliderBackgroundStyle
+  field   private UnityEngine.GUIStyle _sliderThumbStyle
+  field   private UnityEngine.Texture2D _whitePixel
+  field   private UnityEngine.Texture2D _blackPixel
+  field   private static System.Double gravityX
+  field   private static System.Double gravityY
+  field   private static System.String build
+  field   public static System.Int32 category
+  field   private static System.String[] categoryNames
+  field   private static UnityEngine.Vector2[] mapPositions
+  field   private static System.Int32 categoryCount
+  field   private static System.Int32 categorySelect
+  field   private static System.String[] teleportNames
+  field   private static System.Int32 teleportSelect
+  field   private static System.Int32 teleportCount
+  field   private System.Single timeReset
+  field   private static System.Boolean showTimer
+  field   private System.Single updateTimer
+  field   private System.Single upTimer
+  field   private System.Single leftTimer
+  field   private System.Single rightTimer
+  field   private System.Single downTimer
+  field   private System.Single teleportSpeed
+  field   private UnityEngine.GUIStyle _sliderThumbStyleSelected
+  field   private UnityEngine.Texture2D _greenPixel
+  field   private System.Int32 selectedSlider
+  field   public static System.Double cameraDistance
+  field   public static System.Double potSlidingFriction
+  field   public static System.Double potStaticFriction
+  field   public static System.Double potSlidingBounciness
+  field   public static System.Double potStaticBounciness
+  field   public static System.Double hammerSlidingFriction
+  field   public static System.Double hammerStaticFriction
+  field   public static System.Double hammerSlidingBounciness
+  field   public static System.Double hammerStaticBounciness
+  field   private static System.Int32 map
+  field   private static System.Int32 mapSelect
+  field   private static System.Int32 mapCount
+  field   private System.Collections.Generic.List`1<System.String> objectDetails
+  field   private System.String mapDebugText
+  field   private System.Collections.Generic.List`1<System.String> clipboardText
+  field   private System.Boolean runChanged
+  field   private static ModPackManager modPackManager
+  field   private static Mod[] modObjects
+  field   private static System.Int32 modSelect
+  field   private static System.Int32 modSelectOption
+  field   private static System.Int32 modCount
+  field   private static Map[] mapObjects
+  field   public static System.Boolean debugGUIEnabled
+  field   public static System.Double cursorRange
+  field   private System.Boolean changelogLock
+  field   private System.Boolean showChangelog
+  field   private static UnityEngine.Rect updateButtonRect
+  field   public static System.Double potColorR
+  field   public static System.Double potColorG
+  field   public static System.Double potColorB
+  field   private System.Single timeModReset
+  field   public static System.Double potGoldness
+  field   private static System.Int32 timerSelect
+  field   private static System.Int32 timerSelectOption
+  field   private static System.String[] optionsNames
+  field   private static System.Int32 optionsSelect
+  field   private static System.Boolean modpackEnabled
+  field   private static System.Boolean teleportEnabled
+  field   public static System.Boolean sideWay
+  field   public static System.Boolean reachedSpace
+  field   public static System.Single sideWayDegrees
+  field   public static Timer timer
+  field   private static UpdateManager updateManager
+  field   public static System.Boolean fastStart
+  field   public static System.Single fastStartTime
+  field   private System.Boolean <debugGUI>k__BackingField
+  field   private UnityEngine.GameObject <hub>k__BackingField
+  field   private System.Boolean <mapDebug>k__BackingField
+  field   private System.Boolean <showMenu>k__BackingField
+  field   private System.Int32 <debugMenuCounter>k__BackingField
+  field   private System.Int32 <debugTimerCounter>k__BackingField
+  field   private System.Single <debugNotifyTime>k__BackingField
+  field   private System.String <debugNotifyMessage>k__BackingField
+  field   private static System.Boolean modpackLoad
+  field   private static System.String[] buildNames
+  field   private static System.Int32 buildType
+  field   public ModpackandLevelloaderUpdater modpackandLevelloaderUpdater
+  field   private static System.Boolean UpdateavailabletoLevelModpack
+  field   private static System.String LevelModpackCurrentBuild
+  field   private static System.String LevelModpackCloudbuild
+  field   private System.Boolean showChangelogForModpackandLevel
+  field   private static UnityEngine.Rect updateButtonRectForModpackandLevel
+  field   private System.Boolean ModpackandlevelstartedDownload
+  field   public static System.Boolean firstrun
+  field   public static System.Double spaceGravityX
+  field   public static System.Double spaceGravityY
+  field   private static System.Boolean debColBackT
+  field   public static System.Single Strength
+  field   public static System.Boolean useVolCloudOnWorst
+  field   public static System.Boolean UltraCloud
+  field   public static SettingsManager settingsManagerInstance
+  field   public static UnityEngine.GameObject playerInstance
+  prop    System.Boolean debugGUI { get; set; }
+  prop    UnityEngine.GameObject hub { get; set; }
+  prop    System.Boolean mapDebug { get; set; }
+  prop    System.Boolean showMenu { get; set; }
+  prop    System.Int32 debugMenuCounter { get; set; }
+  prop    System.Int32 debugTimerCounter { get; set; }
+  prop    System.Single debugNotifyTime { get; set; }
+  prop    System.String debugNotifyMessage { get; set; }
+  prop    System.Boolean DebugCollection { get; set; }
+  method  public System.Void SetLanguage(System.Int32 newLang)
+  method  public System.Void OnLanguageChanged(System.Int32 newLanguage)
+  method  private System.Void Awake()
+  method  private System.Void Start()
+  method  private System.Void Update()
+  method  public System.Void SetSFXVolume(System.Single newVolume)
+  method  public System.Void SetVoiceoverVolume(System.Single newVolume)
+  method  public System.Void SetMusicVolume(System.Single newVolume)
+  method  public System.Void SetMouseSensitivity(System.Single newSensitivity)
+  method  public System.Void ToggleMenu()
+  method  public System.Void ToggleMotionBlur(System.Boolean mb)
+  method  public System.Void ToggleFullscreen(System.Boolean fs)
+  method  public System.Void ToggleVsync(System.Boolean vs)
+  method  public System.Void ToggleCursor()
+  method  public System.Void ToggleTrackpad(System.Boolean shouldEnable)
+  method  public System.Void ToggleSubtitles()
+  method  public System.Void ApplyResolution()
+  method  public System.Void ChangeQuality(System.Int32 changeBy)
+  method  private System.Void SetPostFXQuality(System.Int32 newQuality)
+  method  private System.Void LoadResolution()
+  method  public System.Void QuitGame()
+  method  private System.Collections.IEnumerator QuitDone()
+  method  public System.Void SetResByIndex(System.Int32 changeTo)
+  method  public System.Void Ouch(System.Int32 i)
+  method  private System.Collections.IEnumerator ApplyLetterbox()
+  method  private System.Void OnApplicationQuit()
+  method  public System.Void .ctor()
+  method  private System.Void FixedUpdate()
+  method  public System.Void OnGUI()
+  method  public System.Void reapplyGravity()
+  method  public static System.Void restartMap()
+  method  public System.Void revertGravity(System.Boolean sideway, System.Boolean apply, System.Boolean applyX, System.Boolean applyY)
+  method  public System.Void SetBodyMultiplier(System.Single val)
+  method  public System.Void SetCameraDistance(System.Single val)
+  method  public System.Void SetCursorRange(System.Single val)
+  method  public System.Void SetGravity(System.Single valX, System.Single valY)
+  method  public System.Void SetHammerMultiplier(System.Single val)
+  method  public System.Void SetHammerSlidingBounciness(System.Single val)
+  method  public System.Void SetHammerSlidingFriction(System.Single val)
+  method  public System.Void SetHammerStaticBounciness(System.Single val)
+  method  public System.Void SetHammerStaticFriction(System.Single val)
+  method  public System.Void SetPotColor(System.Single R, System.Single G, System.Single B, System.Single A)
+  method  public System.Void SetPotGoldness(System.Single goldness)
+  method  public System.Void SetPotRotationFat(System.Boolean val)
+  method  public System.Void SetPotSlidingBounciness(System.Single val)
+  method  public System.Void SetPotSlidingFriction(System.Single val)
+  method  public System.Void SetPotStaticBounciness(System.Single val)
+  method  public System.Void SetPotStaticFriction(System.Single val)
+  method  public static System.Single sideGravityX(System.Single x, System.Single y)
+  method  public static System.Single sideGravityY(System.Single x, System.Single y)
+  method  public System.Void Teleport(System.Int32 x)
+  method  public System.Boolean TeleportMap(Map map, System.Int32 k)
+  method  public System.Void TeleportPos(System.Single x, System.Single y)
+  method  public static System.Void updateMapSplits()
+  method  public System.Void setCategory(System.Int32 x)
+  method  public System.Void SetMap()
+  method  public System.Void ToggleDebugMenu()
+  method  private static System.Void .cctor()
+  method  public System.Boolean get_debugGUI()
+  method  public System.Void set_debugGUI(System.Boolean value)
+  method  public UnityEngine.GameObject get_hub()
+  method  public System.Void set_hub(UnityEngine.GameObject value)
+  method  public System.Boolean get_mapDebug()
+  method  public System.Void set_mapDebug(System.Boolean value)
+  method  public System.Boolean get_showMenu()
+  method  public System.Void set_showMenu(System.Boolean value)
+  method  public System.Int32 get_debugMenuCounter()
+  method  public System.Void set_debugMenuCounter(System.Int32 value)
+  method  public System.Int32 get_debugTimerCounter()
+  method  public System.Void set_debugTimerCounter(System.Int32 value)
+  method  public System.Single get_debugNotifyTime()
+  method  public System.Void set_debugNotifyTime(System.Single value)
+  method  public System.String get_debugNotifyMessage()
+  method  public System.Void set_debugNotifyMessage(System.String value)
+  method  public System.Void GetChilds(UnityEngine.GameObject gameObject)
+  method  public System.Void CheckForModpackandLevelLoaderUpdate()
+  method  public static System.Void firstrunInitialize()
+  method  public System.Void SetSpaceGravityX(System.Single val)
+  method  public System.Void SetSpaceGravityY(System.Single val)
+  method  public static System.Boolean get_DebugCollection()
+  method  public static System.Void set_DebugCollection(System.Boolean value)
+  method  public System.Void setPlayerStrength(System.Single targetStrength)
+  method  private System.Single ComputeScaledFOV(System.Single baseFOV, System.Single ratio)
+
+=== SettingsManager/<ApplyLetterbox>d__24 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public SettingsManager <>4__this
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== SettingsManager/<ApplyLetterbox>d__24__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   public SettingsManager <>4__this
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== SettingsManager/<QuitDone>d__21 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   private System.Int32 <wait>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+
+=== SettingsManager/<QuitDone>d__21__0 : System.Object ===
+  implements: System.Collections.Generic.IEnumerator`1<System.Object>, System.IDisposable, System.Collections.IEnumerator
+  field   private System.Int32 <>1__state
+  field   private System.Object <>2__current
+  field   private System.Int32 <wait>5__2
+  prop    System.Object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+  prop    System.Object System.Collections.IEnumerator.Current { get; }
+  method  public System.Void .ctor(System.Int32 <>1__state)
+  method  private System.Void System.IDisposable.Dispose()
+  method  private System.Boolean MoveNext()
+  method  private System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+  method  private System.Void System.Collections.IEnumerator.Reset()
+  method  private System.Object System.Collections.IEnumerator.get_Current()
+

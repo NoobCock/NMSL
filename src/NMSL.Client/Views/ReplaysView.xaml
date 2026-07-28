@@ -1,0 +1,61 @@
+<UserControl x:Class="NMSL.Client.Views.ReplaysView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="4,10,4,4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <Button DockPanel.Dock="Right" Content="REFRESH" Command="{Binding RefreshCommand}" />
+            <Button DockPanel.Dock="Right" Content="DOWNLOAD SELECTED"
+                    Style="{StaticResource AccentButton}"
+                    Command="{Binding DownloadCommand}" Margin="0,0,8,0" />
+            <TextBlock Text="{Binding Status}"
+                       Foreground="{StaticResource SubTextBrush}"
+                       VerticalAlignment="Center" />
+        </DockPanel>
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Rows}"
+                  SelectedItem="{Binding SelectedRow}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="70" />
+                <DataGridTextColumn Header="Mode" Binding="{Binding ModeText}" Width="110" />
+                <DataGridTextColumn Header="Finish time" Binding="{Binding TimeText}" Width="120" />
+                <DataGridTextColumn Header="Duration" Binding="{Binding DurationText}" Width="120" />
+                <DataGridTextColumn Header="Recorded" Binding="{Binding WhenText}" Width="150" />
+                <DataGridTextColumn Header="Match / session" Binding="{Binding ContextId}" Width="*" />
+                <DataGridTemplateColumn Header="In game" Width="Auto" MinWidth="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="VIEW"
+                                    Padding="6,1" FontSize="10" Margin="2,0"
+                                    MinWidth="48" Height="22"
+                                    Command="{Binding DataContext.ViewCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                    CommandParameter="{Binding}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Challenge" Width="Auto" MinWidth="170">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="SEND AS CHALLENGE…"
+                                    Padding="10,3" FontSize="11" Margin="4,0"
+                                    IsEnabled="{Binding CanChallenge}"
+                                    Command="{Binding DataContext.SendChallengeCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                    CommandParameter="{Binding}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Grid.Row="2"
+                   Text="Download saves a .nmslrpl file. View opens the in-game viewer (Watch / Spectate / Inspect modes). Send as challenge picks a rival who must beat this run's time."
+                   Foreground="{StaticResource SubTextBrush}" FontSize="12"
+                   Margin="2,8,0,0" />
+    </Grid>
+</UserControl>

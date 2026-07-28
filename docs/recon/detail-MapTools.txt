@@ -1,0 +1,64 @@
+﻿=== MapTools : System.Object ===
+  method  public static System.Boolean createArrow(UnityEngine.Vector3 pos, System.Single angle, System.Boolean colliders)
+  method  public static System.Boolean duplicateChilds(UnityEngine.GameObject child, UnityEngine.Vector3 diff)
+  method  public static System.Boolean newThumb(UnityEngine.Vector3 old)
+  method  public static System.Void CreateBox(System.String name, UnityEngine.Rect rect)
+
+=== MapTools/MapConfig : System.Object ===
+  field   private System.Collections.Generic.Dictionary`2<System.String,System.Single[]> <Splits>k__BackingField
+  field   private System.Collections.Generic.Dictionary`2<System.String,MapTools/TeleportSaveState> <SaveStates>k__BackingField
+  prop    System.Collections.Generic.Dictionary`2<System.String,System.Single[]> Splits { get; set; }
+  prop    System.Collections.Generic.Dictionary`2<System.String,MapTools/TeleportSaveState> SaveStates { get; set; }
+  method  public System.Collections.Generic.Dictionary`2<System.String,System.Single[]> get_Splits()
+  method  public System.Void set_Splits(System.Collections.Generic.Dictionary`2<System.String,System.Single[]> value)
+  method  public System.Collections.Generic.Dictionary`2<System.String,MapTools/TeleportSaveState> get_SaveStates()
+  method  public System.Void set_SaveStates(System.Collections.Generic.Dictionary`2<System.String,MapTools/TeleportSaveState> value)
+  method  public System.Void .ctor()
+
+=== MapTools/TeleportSaveState : System.Object ===
+  field   private System.Single _hingePos
+  field   private System.Single _sliderPos
+  field   private System.Single[] _rbAngles
+  field   private System.Single[] _playerPos
+  field   private System.Single[] _playerRot
+  field   private System.Single[][] _rbPositions
+  field   private System.Single[] _camPos
+  field   private System.Single _hingeVel
+  field   private System.Single _sliderVel
+  field   private System.Single[][] _rbLinearVelocities
+  field   private System.Single[] _rbAngularVelocities
+  prop    System.Single hingePos { get; set; }
+  prop    System.Single sliderPos { get; set; }
+  prop    System.Single[] rbAngles { get; set; }
+  prop    System.Single[] playerPos { get; set; }
+  prop    System.Single[] playerRot { get; set; }
+  prop    System.Single[][] rbPositions { get; set; }
+  prop    System.Single[] camPos { get; set; }
+  prop    System.Single hingeVel { get; set; }
+  prop    System.Single sliderVel { get; set; }
+  prop    System.Single[][] rbLinearVelocities { get; set; }
+  prop    System.Single[] rbAngularVelocities { get; set; }
+  method  public System.Single get_hingePos()
+  method  public System.Void set_hingePos(System.Single value)
+  method  public System.Single get_sliderPos()
+  method  public System.Void set_sliderPos(System.Single value)
+  method  public System.Single[] get_rbAngles()
+  method  public System.Void set_rbAngles(System.Single[] value)
+  method  public System.Single[] get_playerPos()
+  method  public System.Void set_playerPos(System.Single[] value)
+  method  public System.Single[] get_playerRot()
+  method  public System.Void set_playerRot(System.Single[] value)
+  method  public System.Single[][] get_rbPositions()
+  method  public System.Void set_rbPositions(System.Single[][] value)
+  method  public System.Single[] get_camPos()
+  method  public System.Void set_camPos(System.Single[] value)
+  method  public System.Void .ctor()
+  method  public System.Single get_hingeVel()
+  method  public System.Void set_hingeVel(System.Single value)
+  method  public System.Single get_sliderVel()
+  method  public System.Void set_sliderVel(System.Single value)
+  method  public System.Single[][] get_rbLinearVelocities()
+  method  public System.Void set_rbLinearVelocities(System.Single[][] value)
+  method  public System.Single[] get_rbAngularVelocities()
+  method  public System.Void set_rbAngularVelocities(System.Single[] value)
+

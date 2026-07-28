@@ -1,0 +1,123 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace>NMSL.Mod</RootNamespace>
+    <AssemblyName>NMSL.Mod</AssemblyName>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <BinariesComponent>Mod</BinariesComponent>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <ProjectReference Include="..\NMSL.Shared.Game\NMSL.Shared.Game.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDir)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(ManagedDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(ManagedDir)\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>$(ManagedDir)\UnityEngine.Physics2DModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(ManagedDir)\UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(ManagedDir)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>$(ManagedDir)\UnityEngine.AnimationModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(ManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(ManagedDir)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(ManagedDir)\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <!-- Pure injection: DO NOT copy into game BepInEx\plugins. Client stages %APPDATA%\NMSLBattlefield\Inject and mono-injects. -->
+  <Target Name="StageInjectPayloadHint" AfterTargets="Build">
+    <Message Importance="high" Text="NMSL.Mod built to $(TargetDir) — not deployed to game plugins (pure inject via NMSL.Client)." />
+  </Target>
+
+  <!--
+    Server hosts the inject package under Server\Mod. Whenever the mod rebuilds,
+    push the payload into Binaries\Server\Mod (and existing server bin\...\Mod
+    folders) so a Mod-only build does not leave the server staging stale.
+  -->
+  <Target Name="StageModToServerFolders" AfterTargets="CopyToBinaries">
+    <PropertyGroup>
+      <_RepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\'))</_RepoRoot>
+      <_ServerModBinaries>$(_RepoRoot)Binaries\Server\Mod\</_ServerModBinaries>
+      <_PluginCs>$(MSBuildThisFileDirectory)NmslPlugin.cs</_PluginCs>
+      <_ModVersion>0.9.1</_ModVersion>
+    </PropertyGroup>
+    <PropertyGroup Condition="Exists('$(_PluginCs)')">
+      <_ParsedVer>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(_PluginCs)')), 'PluginVersion\s*=\s*&quot;([^&quot;]+)&quot;').Groups[1].Value)</_ParsedVer>
+      <_ModVersion Condition="'$(_ParsedVer)' != ''">$(_ParsedVer)</_ModVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <_ServerModPayload Include="$(TargetDir)NMSL.Mod.dll" />
+      <_ServerModPayload Include="$(TargetDir)NMSL.Shared.Game.dll" Condition="Exists('$(TargetDir)NMSL.Shared.Game.dll')" />
+    </ItemGroup>
+
+    <!-- Always refresh the grab-and-go server mirror. -->
+    <MakeDir Directories="$(_ServerModBinaries)" />
+    <Copy SourceFiles="@(_ServerModPayload)" DestinationFolder="$(_ServerModBinaries)" SkipUnchangedFiles="false" />
+    <WriteLinesToFile File="$(_ServerModBinaries)version.txt" Lines="$(_ModVersion)" Overwrite="true" />
+
+    <!-- Also refresh any already-built server output trees (Debug / Release). -->
+    <ItemGroup>
+      <_ExistingServerModDll Include="$(_RepoRoot)src\NMSL.Server\bin\Debug\**\Mod\NMSL.Mod.dll" />
+      <_ExistingServerModDll Include="$(_RepoRoot)src\NMSL.Server\bin\Release\**\Mod\NMSL.Mod.dll" />
+      <_ExistingServerModDir Include="@(_ExistingServerModDll->'%(RootDir)%(Directory)')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_ServerModPayload)"
+          DestinationFolder="%(_ExistingServerModDir.Identity)"
+          SkipUnchangedFiles="false"
+          Condition="'@(_ExistingServerModDir)' != ''" />
+    <WriteLinesToFile File="%(_ExistingServerModDir.Identity)version.txt"
+                      Lines="$(_ModVersion)"
+                      Overwrite="true"
+                      Condition="'@(_ExistingServerModDir)' != ''" />
+
+    <Message Importance="high"
+             Text="Staged NMSL.Mod v$(_ModVersion) → $(_ServerModBinaries) (server-hosted inject payload)" />
+  </Target>
+</Project>

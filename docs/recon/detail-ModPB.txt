@@ -1,0 +1,92 @@
+﻿=== ModPB : System.Object ===
+  implements: Mod
+  field   private System.String <name>k__BackingField
+  field   private System.String <version>k__BackingField
+  field   private System.String <author>k__BackingField
+  field   private System.String <web>k__BackingField
+  field   private System.Boolean <enableSplits>k__BackingField
+  field   private System.Int32 <option>k__BackingField
+  field   private System.Collections.Generic.List`1<System.String> <options>k__BackingField
+  field   private System.String <optionsTitle>k__BackingField
+  field   private static System.Boolean <isEnabled>k__BackingField
+  field   public static UnityEngine.Material TheColor
+  field   private System.Boolean Oncee
+  prop    System.String name { get; }
+  prop    System.String version { get; }
+  prop    System.String author { get; }
+  prop    System.String web { get; }
+  prop    System.Boolean enableSplits { get; set; }
+  prop    System.Int32 option { get; set; }
+  prop    System.Collections.Generic.List`1<System.String> options { get; }
+  prop    System.Boolean enabled { get; set; }
+  prop    System.String optionsTitle { get; set; }
+  prop    System.Boolean isEnabled { get; set; }
+  method  public System.Boolean Load()
+  method  public System.Void .ctor()
+  method  public System.Boolean UnLoad()
+  method  public System.String Update(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String FixedUpdate(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String onGUI(System.Single deltaTime, UnityEngine.GameObject player)
+  method  public System.String get_name()
+  method  public System.String get_version()
+  method  public System.String get_author()
+  method  public System.String get_web()
+  method  public System.Boolean get_enableSplits()
+  method  public System.Void set_enableSplits(System.Boolean value)
+  method  public System.Int32 get_option()
+  method  public System.Void set_option(System.Int32 value)
+  method  public System.Collections.Generic.List`1<System.String> get_options()
+  method  public System.Boolean get_enabled()
+  method  public System.Void set_enabled(System.Boolean value)
+  method  public System.String get_optionsTitle()
+  method  public System.Void set_optionsTitle(System.String value)
+  method  public static System.Boolean get_isEnabled()
+  method  public static System.Void set_isEnabled(System.Boolean value)
+
+=== ModPBTimebody : UnityEngine.MonoBehaviour ===
+  field   public UnityEngine.GameObject player
+  field   public System.Boolean isrewinding
+  field   public UnityEngine.GameObject DupePlayer
+  field   public UnityEngine.GameObject handle
+  field   public UnityEngine.Animator dudeAnim
+  field   public System.Single AnimationAngle
+  field   public System.Single AnimationExtension
+  field   public UnityEngine.Animator Maindudeanim
+  field   public UnityEngine.Transform looktarget
+  field   public System.String str
+  field   public System.Collections.Generic.List`1<UnityEngine.Vector3> PlayerPosList
+  field   public System.Collections.Generic.List`1<System.String> LinestoflushPlayerPos
+  field   public System.Collections.Generic.List`1<System.String> LinestoflushPlayerRot
+  field   public System.Collections.Generic.List`1<UnityEngine.Quaternion> PlayerRotList
+  field   public System.Collections.Generic.List`1<UnityEngine.Vector3> sliderPosList
+  field   public System.Collections.Generic.List`1<System.String> LinestoflushsliderRot
+  field   public System.Collections.Generic.List`1<System.String> LinestoflushsliderPos
+  field   public System.Collections.Generic.List`1<UnityEngine.Quaternion> sliderRotList
+  field   public UnityEngine.GameObject slider
+  field   public System.Collections.Generic.List`1<UnityEngine.Vector3> handlePosList
+  field   public System.Collections.Generic.List`1<System.String> LinestoflushhandleRot
+  field   public System.Collections.Generic.List`1<System.String> LinestoflushhandlePos
+  field   public System.Collections.Generic.List`1<UnityEngine.Quaternion> handleRotList
+  field   public UnityEngine.GameObject mainplayerhandle
+  field   public UnityEngine.GameObject Mainplayerslider
+  field   private System.Boolean Flushing
+  field   public System.Single TimeCurrent
+  field   public static System.Boolean WeFinishedCheckPb
+  field   public System.Single PbTime
+  field   private System.Boolean ThereIsStuff
+  field   private System.Boolean once
+  method  public System.Void Start()
+  method  public System.Void Update()
+  method  public System.Void FixedUpdate()
+  method  public System.Void Record()
+  method  public System.Void RePlay()
+  method  public System.Void .ctor()
+  method  public static UnityEngine.Vector3 StringToVector3(System.String sVector)
+  method  public System.Void ClearPrevious()
+  method  public System.Void LoadStateFromfile(System.String Tex)
+  method  public static UnityEngine.Quaternion StringToquaternion(System.String sVector)
+  method  public System.Void writeallLines(System.String tex)
+  method  public System.Void Flushall()
+  method  public System.Void Loadall()
+  method  public System.Void SavePbRun()
+

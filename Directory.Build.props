@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <GameDir Condition="'$(GameDir)' == ''">E:\SteamLibrary\steamapps\common\Getting Over It</GameDir>
+    <ManagedDir>$(GameDir)\GettingOverIt_Data\Managed</ManagedDir>
+  </PropertyGroup>
+</Project>

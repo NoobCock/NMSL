@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>NMSL.Shared</RootNamespace>
+    <AssemblyName>NMSL.Shared.Game</AssemblyName>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+    <!-- Game wire surface only: no login/queue/challenge message classes. -->
+  </PropertyGroup>
+</Project>
