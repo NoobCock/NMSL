@@ -278,6 +278,10 @@ namespace NMSL.Mod
                 {
                     try
                     {
+                        // Fast-forward only the dude animator (hand IK bind poses).
+                        // Do NOT advance potAnim — that plays the get-out-of-pot
+                        // sequence and leaves the character mesh sunk into the pot
+                        // relative to the root we pose from the tape.
                         if (_poseControl.anim != null)
                         {
                             _poseControl.anim.Update(6f);
@@ -285,8 +289,8 @@ namespace NMSL.Mod
                         }
                         if (_poseControl.potAnim != null)
                         {
-                            _poseControl.potAnim.Update(6f);
-                            _poseControl.potAnim.Update(6f);
+                            try { _poseControl.potAnim.enabled = false; }
+                            catch { /* ignore */ }
                         }
                     }
                     catch (Exception ex)
@@ -1135,7 +1139,15 @@ namespace NMSL.Mod
                 return;
 
             // Pot first — joint connected body is the pot; use tape pot rot as truth.
+            // Force Z=0 so pot/character stay on the play plane (Z drift sinks the mesh).
             SetBodyPose(_root, p.PotX, p.PotY, p.PotRotDeg);
+            try
+            {
+                Vector3 rp = _root.position;
+                if (Mathf.Abs(rp.z) > 1e-4f)
+                    _root.position = new Vector3(rp.x, rp.y, 0f);
+            }
+            catch { /* ignore */ }
 
             if (!_armOk || _hub == null || _slider == null || _handle == null || _tip == null)
             {
@@ -1166,6 +1178,12 @@ namespace NMSL.Mod
             // (see bugfix 5af45147…): correct with hub angle + slider-axis slide only.
             if (p.HasJoints)
                 AlignTipMassToRecorded(new Vector2(p.HammerX, p.HammerY));
+
+            // Re-assert pot root after chain sync — SyncBody on children can jitter
+            // the parent hierarchy slightly; keep the pot where the tape says.
+            SetBodyPose(_root, p.PotX, p.PotY, p.PotRotDeg);
+            try { Physics2D.SyncTransforms(); }
+            catch { /* ignore */ }
 
             EnsureHandleRenderersOn();
         }
@@ -1417,7 +1435,8 @@ namespace NMSL.Mod
         {
             if (t == null)
                 return;
-            t.position = new Vector3(x, y, t.position.z);
+            // Always Z=0 for pot/player plane — non-zero Z clips the dude into the pot mesh.
+            t.position = new Vector3(x, y, 0f);
             t.rotation = Quaternion.Euler(0f, 0f, rotDeg);
             Rigidbody2D rb = t.GetComponent<Rigidbody2D>();
             if (rb != null)

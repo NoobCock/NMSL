@@ -1407,6 +1407,16 @@ public sealed class ServerHub
                 EnsureMatchRunning(match, now);
             match.AttemptStartedMs[s.Side] = now;
             Log($"Match {match.Id}: {s.Username} attempt start/reset at +0s");
+
+            // Bot duel: human (side 0) start/soft-reset arms or rewinds the bot tape.
+            // Bot only climbs after the human has loaded and Ctrl+R'd; each reset
+            // restarts the library replay from frame 0 (unless the bot already finished).
+            if (match.Bot is { } bot && s.Side == 0 && match.FinishMs[1] < 0)
+            {
+                match.AttemptStartedMs[1] = now;
+                bot.RestartPlayback(now);
+                Log($"Match {match.Id}: bot playback armed/reset with human attempt");
+            }
         }
     }
 

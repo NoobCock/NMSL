@@ -118,6 +118,57 @@ public class BotDuelTests
     }
 
     [Fact]
+    public void BotDoesNotStream_UntilHumanCtrlR()
+    {
+        using var f = new HubFixture();
+        using var dir = new TempDir();
+        var replay = ImportBot(f, dir, BotDifficulty.Skilled);
+        var (p, pc) = f.ConnectPlatform("alice");
+        f.Hub.OnMessage(p, new BotDuelRequest { Difficulty = BotDifficulty.Skilled });
+        var found = pc.Last<MatchFound>()!;
+        f.Hub.OnMessage(p, new MatchAccept { MatchId = found.MatchId });
+        var launch = pc.Last<MatchLaunch>()!;
+
+        var gch = new FakeChannel();
+        var g = f.Hub.OnConnected(gch);
+        f.Hub.OnMessage(g, new GameHello { GameToken = launch.GameToken, ModVersion = "test" });
+        f.Hub.OnMessage(g, new GameReadyMsg());
+        // Human loaded and ready, but has NOT Ctrl+R'd yet — bot must stay idle.
+        Thread.Sleep(120);
+        Assert.Empty(gch.All<OpponentPos>());
+
+        f.Hub.OnMessage(g, new RunAttemptReset());
+        WaitUntil(() => gch.All<OpponentPos>().Count > 0, "bot stream after human Ctrl+R");
+        Assert.Equal(replay.Frames[0].PotY, gch.All<OpponentPos>()[0].PotY);
+    }
+
+    [Fact]
+    public void HumanSoftReset_RestartsBotTapeFromFrame0()
+    {
+        using var f = new HubFixture();
+        using var dir = new TempDir();
+        var duel = StartBotDuel(f, dir);
+
+        WaitUntil(() => duel.GameCh.All<OpponentPos>().Count > 0, "initial bot stream");
+        // Advance deep into the bot climb.
+        f.Clock.Advance(30_000);
+        WaitUntil(() =>
+        {
+            var all = duel.GameCh.All<OpponentPos>();
+            return all.Count > 0 && all[^1].T > 1f;
+        }, "bot advanced past T=1");
+
+        // Human soft-reset: bot should rewind and stream near frame 0 again.
+        f.Hub.OnMessage(duel.Game, new RunAttemptReset());
+        WaitUntil(() =>
+        {
+            var all = duel.GameCh.All<OpponentPos>();
+            return all.Count > 0 && all[^1].T < 0.5f
+                && Math.Abs(all[^1].PotY - duel.Replay.Frames[0].PotY) < 0.01f;
+        }, "bot rewound after human soft-reset");
+    }
+
+    [Fact]
     public void HumanFinishesFirst_BestTime_WinsAfterBotFinishes_Unrated()
     {
         using var f = new HubFixture();
